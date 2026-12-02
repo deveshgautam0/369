@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import CtaSection from '../components/CtaSection.astro';
+---
+<BaseLayout title="Lead Generation | Three Sixty Nine" description="End-to-end lead generation and pay-per-call services.">
+  <PageHero
+    title="Beyond Phone Calls."
+    subtitle="We offer comprehensive digital lead generation services including exclusive web leads, data sweeps, and warm transfers."
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Lead Generation', href: '/lead-generation' }
+    ]}
+    cta={{ label: 'Get Started', href: '/contact', variant: 'btn-primary-dark' }}
+  />
+
+  <Section bg="white">
+    <div class="container">
+      <div class="grid-2" style="align-items:center">
+        <div>
+          <div class="section-head section-head--left">
+            <h2>Multi-Channel Acquisition</h2>
+          </div>
+          <p>While our core focus is pay-per-call, we understand that a diverse marketing mix is essential. Our platform supports traditional web-based lead generation with the same rigorous quality standards.</p>
+          <p>We generate exclusive, opt-in leads via search and social channels, delivering them instantly via API directly into your CRM.</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <CtaSection title="Need leads beyond calls?" text="Tell us your target audience and volume." buttonLabel="Get Started" buttonHref="/contact" />
+</BaseLayout>

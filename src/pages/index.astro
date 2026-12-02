@@ -1,0 +1,255 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import StatCard from '../components/StatCard.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import StepCard from '../components/StepCard.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+import Icon from '../components/Icon.astro';
+import FeatureList from '../components/FeatureList.astro';
+import CtaSection from '../components/CtaSection.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../data/site.ts';
+
+const B = 'Three Sixty Nine';
+---
+<BaseLayout title="Three Sixty Nine | Pay-Per-Call Affiliate Network" description="Three Sixty Nine is the best pay-per-call affiliate network. Get new clients and monetize your traffic with top offers and weekly payouts.">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Three Sixty Nine",
+      "url": "https://threesixtynine.co.uk",
+      "email": "info@threesixtynine.co.uk"
+    }
+  </script>
+
+  <!-- Hero -->
+  <Section bg="mist" style="text-align:center;padding-top:96px;padding-bottom:80px">
+    <div class="container">
+      <h1 style="font-size:56px;line-height:1.08;letter-spacing:-0.02em;margin-bottom:var(--space-5);max-width:72ch;margin-left:auto;margin-right:auto">New standard in performance marketing</h1>
+      <p style="font-size:17px;line-height:1.65;max-width:62ch;margin:0 auto var(--space-8) auto">{B} is the best pay-per-call affiliate network to get new clients. We make millions of conversions every year.</p>
+      <div style="display:flex;gap:var(--space-4);justify-content:center;flex-wrap:wrap">
+        <a href="#advertisers" class="btn btn-accent">Get clients</a>
+        <a href="#partners" class="btn btn-outline">Monetize your traffic</a>
+      </div>
+      <div style="display:flex;gap:var(--space-6);justify-content:center;flex-wrap:wrap;margin-top:var(--space-10)">
+        <StatCard number="5M+" label="Calls Processed" count={5} suffix="M+" />
+        <StatCard number="2K+" label="Active Partners" count={2} suffix="K+" />
+        <StatCard number="98%" label="Satisfaction Rate" count={98} suffix="%" />
+      </div>
+    </div>
+  </Section>
+
+  <!-- Dual audience -->
+  <Section bg="white" id="advertisers">
+    <div class="container">
+      <div class="section-head">
+        <h2>Boost your digital presence with {B}</h2>
+      </div>
+      <div class="grid-2" style="align-items:start">
+        <article class="card" id="advertisers-card" style="position:relative;display:flex;flex-direction:column">
+          <div style="padding:var(--space-6)">
+            <h3 style="font-size:16px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:var(--space-4)">Advertisers</h3>
+            <p>I am an advertiser, app developer, service provider or agency looking to reach the right customers and maximize profits.</p>
+            <FeatureList items={[
+              { title: 'Get promoted by super affiliates', text: '' },
+              { title: 'Easy to use dashboard', text: '' },
+              { title: 'Pay only for qualified calls', text: '' },
+              { title: 'Detailed statistics and analytics', text: '' },
+              { title: 'Real-time call tracking', text: '' }
+            ]} />
+            <a href="/merchants" class="btn btn-primary" style="margin-top:var(--space-6);width:100%">See all features</a>
+          </div>
+          <ImageSlot variant="dashboard" alt="Advertiser dashboard" />
+        </article>
+        <article class="card" id="partners" style="background:var(--ink);color:#fff;position:relative;display:flex;flex-direction:column;border-color:transparent">
+          <div style="padding:var(--space-6)">
+            <h3 style="font-size:16px;text-transform:uppercase;letter-spacing:0.08em;color:var(--brand-bright);margin-bottom:var(--space-4)">Partners</h3>
+            <p style="color:var(--body-on-dark)">I am a publisher, website owner, influencer, email marketer, or app developer looking to promote brands and maximize my revenue.</p>
+            <FeatureList items={[
+              { title: 'Only top offers', text: '' },
+              { title: 'Weekly payouts', text: '' },
+              { title: 'Free advertising tools', text: '' },
+              { title: 'Exclusive verticals', text: '' },
+              { title: 'High conversion landing pages', text: '' }
+            ]} dark />
+            <a href="/affiliates" class="btn btn-primary-dark" style="margin-top:var(--space-6);width:100%">Become a partner</a>
+          </div>
+          <ImageSlot variant="earnings" alt="Partner earnings" dark />
+        </article>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Why -->
+  <Section bg="soft" id="why">
+    <div class="container">
+      <div class="grid-2" style="align-items:center">
+        <div>
+          <div class="section-head section-head--left">
+            <h2>Why choose {B}?</h2>
+          </div>
+          <p>{B} is the best performance marketing solution. We help match advertisers with suitable affiliates, pairing them for long-term success in maximizing profits. Our goal is to help you achieve continuous scalable growth.</p>
+          <p>Our client-first approach drives us to deliver only the highest quality product for our customers.</p>
+          <p>We have monthly releases of new features to give our advertisers and partners additional tools and functionality.</p>
+        </div>
+        <div style="border-left:1px solid var(--border);padding-left:var(--space-8)">
+          <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+            <div style="display:flex;align-items:flex-start;gap:var(--space-3);border-bottom:1px solid var(--border);padding-bottom:var(--space-4)">
+              <div class="icon-tile"><Icon name="chart-column" size={22} /></div>
+              <div><strong style="color:var(--ink)">Performance-based pricing</strong></div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:var(--space-3);border-bottom:1px solid var(--border);padding-bottom:var(--space-4)">
+              <div class="icon-tile"><Icon name="route" size={22} /></div>
+              <div><strong style="color:var(--ink)">Advanced analytics dashboard</strong></div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:var(--space-3);border-bottom:1px solid var(--border);padding-bottom:var(--space-4)">
+              <div class="icon-tile"><Icon name="shield-check" size={22} /></div>
+              <div><strong style="color:var(--ink)">Fraud prevention system</strong></div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:var(--space-3)">
+              <div class="icon-tile"><Icon name="phone-call" size={22} /></div>
+              <div><strong style="color:var(--ink)">24/7 dedicated support</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- How it works -->
+  <Section bg="white" id="how-it-works">
+    <div class="container">
+      <div class="section-head">
+        <h2>How it Works</h2>
+        <p>Three simple steps to start generating quality calls and revenue</p>
+      </div>
+      <div class="grid-3" style="justify-items:center">
+        <StepCard numeral="01" title="Sign Up & Set Up" text="Create your account, set up your campaign or offers in minutes using our intuitive platform." />
+        <StepCard numeral="02" title="Drive Calls" text="Our network of publishers drives qualified inbound calls directly to your business in real time." />
+        <StepCard numeral="03" title="Pay & Grow" text="Pay only for qualified calls. Scale your business with transparent reporting and weekly payouts." />
+      </div>
+    </div>
+  </Section>
+
+  <!-- Industries -->
+  <Section bg="soft" id="industries">
+    <div class="container">
+      <div class="section-head">
+        <h2>Industries We Serve</h2>
+        <p>Top verticals with the highest conversion rates</p>
+      </div>
+      <div class="grid-4">
+        <a href="/insurance" class="card industry-tile" style="flex-direction:row;align-items:center;padding:var(--space-4) var(--space-6);gap:var(--space-4);text-decoration:none">
+          <div class="icon-tile"><Icon name="umbrella" size={22} /></div>
+          <span style="color:var(--ink)">Insurance</span>
+        </a>
+        <a href="/finance" class="card industry-tile" style="flex-direction:row;align-items:center;padding:var(--space-4) var(--space-6);gap:var(--space-4);text-decoration:none">
+          <div class="icon-tile"><Icon name="landmark" size={22} /></div>
+          <span style="color:var(--ink)">Finance</span>
+        </a>
+        <a href="/home-services" class="card industry-tile" style="flex-direction:row;align-items:center;padding:var(--space-4) var(--space-6);gap:var(--space-4);text-decoration:none">
+          <div class="icon-tile"><Icon name="house" size={22} /></div>
+          <span style="color:var(--ink)">Home Services</span>
+        </a>
+        <a href="/real-estate" class="card industry-tile" style="flex-direction:row;align-items:center;padding:var(--space-4) var(--space-6);gap:var(--space-4);text-decoration:none">
+          <div class="icon-tile"><Icon name="key" size={22} /></div>
+          <span style="color:var(--ink)">Real Estate</span>
+        </a>
+        <a href="/travel" class="card industry-tile" style="flex-direction:row;align-items:center;padding:var(--space-4) var(--space-6);gap:var(--space-4);text-decoration:none">
+          <div class="icon-tile"><Icon name="plane" size={22} /></div>
+          <span style="color:var(--ink)">Travel</span>
+        </a>
+        <a href="/contact" class="card industry-tile" style="flex-direction:row;align-items:center;padding:var(--space-4) var(--space-6);gap:var(--space-4);text-decoration:none">
+          <div class="icon-tile"><Icon name="heart-pulse" size={22} /></div>
+          <span style="color:var(--ink)">Healthcare</span>
+        </a>
+        <a href="/contact" class="card industry-tile" style="flex-direction:row;align-items:center;padding:var(--space-4) var(--space-6);gap:var(--space-4);text-decoration:none">
+          <div class="icon-tile"><Icon name="graduation-cap" size={22} /></div>
+          <span style="color:var(--ink)">Education</span>
+        </a>
+        <a href="/contact" class="card industry-tile" style="flex-direction:row;align-items:center;padding:var(--space-4) var(--space-6);gap:var(--space-4);text-decoration:none">
+          <div class="icon-tile"><Icon name="scale" size={22} /></div>
+          <span style="color:var(--ink)">Legal</span>
+        </a>
+      </div>
+      <div class="grid-4" style="margin-top:var(--space-10)">
+        <StatCard number="5M+" label="Calls Processed" count={5} suffix="M+" />
+        <StatCard number="2,000+" label="Active Partners" count={2000} suffix="+" />
+        <StatCard number="500+" label="Advertisers" count={500} suffix="+" />
+        <StatCard number="98%" label="Quality Score" count={98} suffix="%" />
+      </div>
+    </div>
+  </Section>
+
+  <!-- Newsletter -->
+  <Section bg="dark" style="text-align:center">
+    <div class="container">
+      <div class="section-head">
+        <h2>Get Exclusive Performance Marketing Insights</h2>
+        <p>And learn the top methods used by {B} partners to scale revenue.</p>
+      </div>
+      <div style="max-width:420px;margin:0 auto">
+        <NewsletterForm />
+      </div>
+    </div>
+  </Section>
+
+  <!-- Get in touch -->
+  <Section bg="white" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <h2>Get in Touch</h2>
+        <p>Ready to scale? Let's talk about how we can help you grow.</p>
+      </div>
+      <div class="grid-2" style="align-items:start">
+        <div style="display:flex;flex-direction:column;gap:var(--space-5)">
+          <div style="display:flex;align-items:flex-start;gap:var(--space-3)">
+            <div class="icon-tile"><Icon name="map-pin" size={22} /></div>
+            <div><strong>Address</strong><br /><span style="color:var(--muted)">{site.address}</span></div>
+          </div>
+          <div>
+            <strong>Website</strong><br /><a href="https://threesixtynine.co.uk" style="color:var(--body)">threesixtynine.co.uk</a>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:var(--space-3)">
+            <div class="icon-tile"><Icon name="mail" size={22} /></div>
+            <div><strong>Email</strong><br /><a href="mailto:info@threesixtynine.co.uk" style="color:var(--body)">info@threesixtynine.co.uk</a></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:var(--space-3)">
+            <div class="icon-tile"><Icon name="phone-call" size={22} /></div>
+            <div><strong>Support</strong><br /><span style="color:var(--muted)">24/7 Available</span></div>
+          </div>
+        </div>
+        <div class="card" style="padding:var(--space-6)">
+          <h3 style="margin-bottom:var(--space-3)">Send Us a Message</h3>
+          <p style="color:var(--muted);margin-bottom:var(--space-6)">Fill out the form below and we'll get back to you within 24 hours.</p>
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  :global(.industry-tile:hover) {
+    background-color: var(--brand-tint);
+    border-color: var(--brand);
+  }
+  @media (min-width: 768px) {
+    :global(.grid-4) {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-5);
+    }
+    :global(.grid-4.industry-tiles) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  @media (max-width: 767px) {
+    :global(.grid-4) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-4);
+    }
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+import { blog } from '../data/blog.ts';
+---
+<BaseLayout title="Blog & Insights | Three Sixty Nine" description="Industry news, performance marketing strategies, and company updates from Three Sixty Nine.">
+  <PageHero
+    title="Insights & Strategies."
+    subtitle="Stay up-to-date with the latest trends in pay-per-call, performance marketing, and the affiliate industry."
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Blog', href: '/blog' }
+    ]}
+  />
+
+  <Section bg="white">
+    <div class="container">
+      <div class="section-head">
+        <h2>Latest from the blog</h2>
+      </div>
+      <div class="grid-3">
+        {blog.map((post) => {
+          const blogIcons: Record<string, string> = {
+            'INDUSTRY TRENDS': 'trending-up',
+            'AFFILIATE TIPS': 'chart-column',
+            'CASE STUDY': 'house'
+          };
+          return (
+            <article class="card" style="display:flex;flex-direction:column;gap:var(--space-4)">
+              <ImageSlot variant="banner" icon={blogIcons[post.category] ?? 'building-2'} category={post.category} alt={post.title} />
+              <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;color:var(--brand)">{post.category}</span>
+              <h4>{post.title}</h4>
+              <p style="color:var(--body);margin:0">{post.excerpt}</p>
+            </article>
+          );
+        })}
+      </div>
+      <p style="text-align:center;color:var(--muted);font-size:13px;margin-top:var(--space-6)">// CMS: replace with real posts; no post pages exist yet</p>
+    </div>
+  </Section>
+</BaseLayout>

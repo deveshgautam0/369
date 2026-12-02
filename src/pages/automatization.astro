@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import FeatureList from '../components/FeatureList.astro';
+import CtaSection from '../components/CtaSection.astro';
+---
+<BaseLayout title="Automatization | Three Sixty Nine" description="Automate your call routing, QA, and lead flow with Three Sixty Nine automatization tools.">
+  <PageHero
+    title="Intelligent Call Routing & Automation."
+    subtitle="Reduce manual work and improve conversion rates by automatically routing the right call to the right agent at the exact right time."
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Automatization', href: '/automatization' }
+    ]}
+    cta={{ label: 'Get Started', href: '/contact', variant: 'btn-primary-dark' }}
+  />
+
+  <Section bg="white">
+    <div class="container">
+      <div class="grid-2" style="align-items:center">
+        <div>
+          <div class="section-head section-head--left">
+            <h2>Smart Routing for Maximum Efficiency</h2>
+          </div>
+          <p>Our intelligent routing engine uses dynamic algorithms to maximize your connect rate and ensure that no call goes unanswered.</p>
+          <p>Set custom parameters like concurrency limits, business hours, and geographic restrictions, and let our system automatically distribute calls across your network of buyers or sales agents.</p>
+        </div>
+        <div>
+          <FeatureList items={[
+            { title: 'Concurrency Management', text: 'limit active calls per buyer' },
+            { title: 'Schedule Automation', text: 'route calls based on complex time schedules' },
+            { title: 'Geo-Routing', text: 'connect callers to the nearest local agent' }
+          ]} />
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <CtaSection title="Put your call flow on autopilot" text="Tell us how your team takes calls and we will set up routing." buttonLabel="Get Started" buttonHref="/contact" />
+</BaseLayout>

@@ -1,0 +1,49 @@
+/* Design tokens for Three Sixty Nine. Raw hex allowed ONLY in this file. */
+
+:root {
+  /* ---- Colour palette ---- */
+  --ink: #0B1F1D;
+  --ink-2: #12302D;
+  --brand: #0F766E;
+  --brand-hover: #0B5F58;
+  --brand-press: #084842;
+  --brand-bright: #5EEAD4;
+  --brand-tint: #E3F3F0;
+  --brand-tint-2: #CDE8E3;
+  --accent: #F5A524;
+  --accent-hover: #FFBE55;
+  --accent-press: #E0911A;
+  --bg: #FFFFFF;
+  --bg-soft: #F3F8F7;
+  --bg-mist: #E9F3F1;
+  --body: #3E5753;
+  --muted: #5A706C;
+  --body-on-dark: #B7CFCB;
+  --border: #D3E3E0;
+  --border-dark: #254543;
+  --success: #15803D;
+  --danger: #B91C1C;
+  --focus: #F5A524;
+
+  /* ---- Spacing ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 80px;
+  --space-11: 96px;
+
+  /* ---- Typography ---- */
+  --font-heading: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-body: 'DM Sans Variable', system-ui, sans-serif;
+
+  /* ---- Radii / borders ---- */
+  --radius-card: 12px;
+  --radius-icon: 10px;
+  --border-width: 1px;
+}

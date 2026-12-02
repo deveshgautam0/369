@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+---
+<BaseLayout title="Terms & Conditions | Three Sixty Nine" description="Terms and conditions for using the Three Sixty Nine performance network.">
+  <PageHero
+    title="Terms & Conditions."
+    subtitle="Last updated: May 2026. Please read these terms carefully before using our services."
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Terms', href: '/terms' }
+    ]}
+  />
+
+  <Section bg="white">
+    <div class="container" style="max-width:760px">
+      <h3>1. Introduction</h3>
+      <p>By accessing or using the Three Sixty Nine network and platform, you agree to be bound by these Terms and Conditions. If you disagree with any part of the terms, then you may not access our network.</p>
+      <h3>2. Publisher Requirements</h3>
+      <p>All publishers and affiliates must adhere to strict compliance guidelines. Fraudulent traffic, incentivized calls, spoofed caller IDs, and non-compliant marketing materials will result in immediate account termination and forfeiture of all pending payouts.</p>
+      <h3>3. Advertiser Obligations</h3>
+      <p>Advertisers must clearly define their call qualification criteria. Disputes for unqualified calls must be submitted within 7 days of the call occurring, along with the call recording and valid reason for dispute.</p>
+    </div>
+  </Section>
+</BaseLayout>

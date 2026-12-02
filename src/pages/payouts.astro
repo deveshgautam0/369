@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import FeatureList from '../components/FeatureList.astro';
+import CtaSection from '../components/CtaSection.astro';
+---
+<BaseLayout title="Payouts | Three Sixty Nine" description="Fast, reliable payouts for affiliates. Get paid weekly on time, every time.">
+  <PageHero
+    title="Fast, Reliable Payouts."
+    subtitle="Cash flow is the lifeblood of your affiliate campaigns. We guarantee on-time, weekly payments so you can scale your winning campaigns without interruption."
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Payouts', href: '/payouts' }
+    ]}
+    cta={{ label: 'Apply Now', href: '/contact', variant: 'btn-primary-dark' }}
+  />
+
+  <Section bg="white">
+    <div class="container">
+      <div class="grid-2" style="align-items:center">
+        <div>
+          <div class="section-head section-head--left">
+            <h2>Your Money, When You Need It</h2>
+          </div>
+          <p>Unlike other networks that hold your money hostage with Net-30 or Net-45 terms, Three Sixty Nine operates on a standard Weekly Net-7 payout cycle for qualified publishers.</p>
+          <p>This rapid capital rotation allows you to reinvest in your winning ads and scale faster than your competitors.</p>
+        </div>
+        <div>
+          <FeatureList items={[
+            { title: 'Weekly Payments', text: 'standard Net-7 schedule' },
+            { title: 'Flexible Methods', text: 'Wire, ACH, PayPal, and more' },
+            { title: 'Accelerated Terms', text: 'available for high-volume partners' }
+          ]} />
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <CtaSection title="Start earning on a weekly cycle" text="Apply to the network and get your first offers today." buttonLabel="Apply Now" buttonHref="/contact" />
+</BaseLayout>

@@ -1,0 +1,61 @@
+---
+export interface Props {}
+---
+<form class="contact-form" data-form data-form-id="contact" novalidate>
+  <div class="grid-2">
+    <div class="form-group">
+      <label>First Name <span style="color:var(--danger)">*</span></label>
+      <input type="text" name="firstName" required placeholder="First name" />
+      <p class="form-error">Please enter your first name.</p>
+    </div>
+    <div class="form-group">
+      <label>Last Name <span style="color:var(--danger)">*</span></label>
+      <input type="text" name="lastName" required placeholder="Last name" />
+      <p class="form-error">Please enter your last name.</p>
+    </div>
+  </div>
+  <div class="form-group">
+    <label>Email Address <span style="color:var(--danger)">*</span></label>
+    <input type="email" name="email" required placeholder="you@company.com" />
+    <p class="form-error">Please enter a valid email address.</p>
+  </div>
+  <div class="form-group">
+    <label>Phone Number</label>
+    <input type="tel" name="phone" placeholder="+44 0000 000000" />
+  </div>
+  <div class="form-group">
+    <label>Company</label>
+    <input type="text" name="company" placeholder="Company name" />
+  </div>
+  <div class="form-group">
+    <label>I am a<span style="color:var(--danger)">*</span></label>
+    <select name="role" required>
+      <option value="">Select one...</option>
+      <option value="advertiser">Advertiser</option>
+      <option value="business-owner">Business Owner</option>
+      <option value="affiliate">Affiliate</option>
+      <option value="publisher">Publisher</option>
+      <option value="agency">Marketing Agency</option>
+      <option value="other">Other</option>
+    </select>
+    <p class="form-error">Please select an option.</p>
+  </div>
+  <div class="form-group">
+    <label>Subject <span style="color:var(--danger)">*</span></label>
+    <input type="text" name="subject" required placeholder="How can we help?" />
+    <p class="form-error">Please enter a subject.</p>
+  </div>
+  <div class="form-group">
+    <label>Message <span style="color:var(--danger)">*</span></label>
+    <textarea name="message" required placeholder="Tell us about your campaign or partnership idea."></textarea>
+    <p class="form-error">Please enter a message.</p>
+  </div>
+  <div class="checkbox-row">
+    <input type="checkbox" name="terms" id="contact-terms" required />
+    <label for="contact-terms" style="margin-bottom:0">
+      By submitting, you agree to our <a class="link" href="/policy">Privacy Policy</a>.
+    </label>
+    <p class="form-error">You must agree to the Privacy Policy.</p>
+  </div>
+  <button type="submit" class="btn btn-submit">Send Message</button>
+</form>

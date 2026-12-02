@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import StatCard from '../components/StatCard.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+import Icon from '../components/Icon.astro';
+import FeatureList from '../components/FeatureList.astro';
+import StepCard from '../components/StepCard.astro';
+import FaqList from '../components/FaqList.astro';
+import ContactForm from '../components/ContactForm.astro';
+import CtaSection from '../components/CtaSection.astro';
+import { site } from '../data/site.ts';
+
+const B = 'Three Sixty Nine';
+---
+<BaseLayout title="Contact Us | Three Sixty Nine" description="Get in touch with Three Sixty Nine. Reach our sales, partnerships, or support teams. Available 24/7.">
+  <PageHero
+    title="Let's Talk"
+    subtitle="Have a question, want to start a campaign, or become a partner? Our team is ready to help you grow."
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Contact Us', href: '/contact' }
+    ]}
+  />
+
+  <!-- Info cards row -->
+  <Section bg="white" style="padding-top:48px;padding-bottom:48px">
+    <div class="container">
+      <div class="grid-4">
+        <div class="card" style="text-align:center">
+          <div class="icon-tile" style="margin:0 auto var(--space-4) auto"><Icon name="mail" size={22} /></div>
+          <h4 style="color:var(--ink)">Email Us</h4>
+          <p style="margin:0"><a href={`mailto:${site.emails.info}`} style="color:var(--body)">{site.emails.info}</a></p>
+        </div>
+        <div class="card" style="text-align:center">
+          <div class="icon-tile" style="margin:0 auto var(--space-4) auto"><Icon name="phone-call" size={22} /></div>
+          <h4 style="color:var(--ink)">Call Us</h4>
+          <p style="margin:0"><a href={site.phoneHref} style="color:var(--body)">{site.phone}</a></p>
+        </div>
+        <div class="card" style="text-align:center">
+          <div class="icon-tile" style="margin:0 auto var(--space-4) auto"><Icon name="map-pin" size={22} /></div>
+          <h4 style="color:var(--ink)">Visit Us</h4>
+          <p style="margin:0;color:var(--body)">{site.address}</p>
+        </div>
+        <div class="card" style="text-align:center">
+          <div class="icon-tile" style="margin:0 auto var(--space-4) auto"><Icon name="clock" size={22} /></div>
+          <h4 style="color:var(--ink)">Availability</h4>
+          <p style="margin:0;color:var(--body)">24/7 Support Available</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Get in touch section -->
+  <Section bg="soft">
+    <div class="container">
+      <div class="section-head">
+        <h2>Get in Touch</h2>
+        <p>Change the landscape of performance marketing with us. Reach out to the right department below, or fill out the form and we'll route your message to the right team.</p>
+      </div>
+      <div class="grid-2" style="align-items:start">
+        <div style="display:flex;flex-direction:column;gap:var(--space-5)">
+          <div class="card" style="padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-3)">
+            <h4 style="color:var(--ink)">Sales & Partnerships</h4>
+            <p style="color:var(--body);margin:0">Looking to advertise or become a partner? Our sales team will build a custom plan for your business.</p>
+            <a href={`mailto:${site.emails.sales}`} style="color:var(--body)">{site.emails.sales}</a>
+          </div>
+          <div class="card" style="padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-3)">
+            <h4 style="color:var(--ink)">Affiliate Program</h4>
+            <p style="color:var(--body);margin:0">Want to monetize your traffic with top pay-per-call offers? We'd love to have you.</p>
+            <a href={`mailto:${site.emails.affiliates}`} style="color:var(--body)">{site.emails.affiliates}</a>
+          </div>
+          <div class="card" style="padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-3)">
+            <h4 style="color:var(--ink)">Technical Support</h4>
+            <p style="color:var(--body);margin:0">Need help with your dashboard, tracking, or integrations? Our support team is available 24/7.</p>
+            <a href={`mailto:${site.emails.support}`} style="color:var(--body)">{site.emails.support}</a>
+          </div>
+          <div class="card" style="padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-3)">
+            <h4 style="color:var(--ink)">Accounting & Payments</h4>
+            <p style="color:var(--body);margin:0">Questions about invoices, payouts, or billing? Our finance team has you covered.</p>
+            <a href={`mailto:${site.emails.accounting}`} style="color:var(--body)">{site.emails.accounting}</a>
+          </div>
+        </div>
+        <div class="card" style="padding:var(--space-6)">
+          <h3 style="margin-bottom:var(--space-2)">Send Us a Message</h3>
+          <p style="color:var(--muted);margin-bottom:var(--space-6)">Fill out the form below and we'll get back to you within 24 hours.</p>
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Why work with us -->
+  <Section bg="white">
+    <div class="container">
+      <div class="section-head">
+        <h2>Why Work With Us?</h2>
+        <p>Join a network trusted by 500+ advertisers and 2,000+ affiliates worldwide</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h4 style="color:var(--ink)">Fast Onboarding</h4>
+          <p style="color:var(--body)">Get your campaigns live in under 24 hours. Our dedicated team handles setup, tracking, and optimization so you can start receiving qualified calls immediately.</p>
+        </div>
+        <div class="card">
+          <h4 style="color:var(--ink)">Dedicated Manager</h4>
+          <p style="color:var(--body)">Every partner gets a dedicated account manager who understands your business goals, monitors performance, and proactively suggests optimizations.</p>
+        </div>
+        <div class="card">
+          <h4 style="color:var(--ink)">Transparent & Secure</h4>
+          <p style="color:var(--body)">Real-time reporting, verified call tracking, and AI-powered fraud prevention ensure you only pay for genuine, qualified conversations.</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- FAQ -->
+  <Section bg="soft">
+    <div class="container">
+      <div class="section-head">
+        <h2>Frequently Asked Questions</h2>
+        <p>Quick answers to common questions about getting started</p>
+      </div>
+      <FaqList items={[
+        { question: 'How quickly can I start receiving calls?', answer: 'Most advertisers are set up and receiving their first qualified calls within 24-48 hours of signing up. Our onboarding team handles campaign configuration, call routing, and tracking setup for you.' },
+        { question: 'What industries do you support?', answer: 'We specialize in high-value verticals including Insurance, Finance, Home Services, Real Estate, Travel, Healthcare, Education, Legal, and Rehab/Treatment Centers. Each vertical has dedicated offer management and optimization.' },
+        { question: 'How do payouts work for affiliates?', answer: 'We offer weekly payouts via wire transfer, PayPal, or ACH. Minimum payout threshold is just $100. Our transparent dashboard shows earnings in real-time so you always know exactly what you\'ve earned.' },
+        { question: 'Is there a minimum budget requirement?', answer: 'We work with businesses of all sizes. Since you only pay for qualified calls that meet your criteria, there\'s no wasted spend. We recommend starting with a budget that allows at least 50-100 calls per month for optimal results.' },
+        { question: 'How does your fraud prevention work?', answer: 'Our AI-powered fraud detection system analyzes every call in real-time using 50+ signal points including caller behavior patterns, geo-verification, call duration analysis, and repeat caller detection. Fraudulent calls are automatically flagged and excluded from billing.' }
+      ]} />
+    </div>
+  </Section>
+
+  <CtaSection title="Ready to Scale Your Business?" text="Whether you're an advertiser looking for qualified leads or a publisher ready to monetize your traffic — we're here to help." buttonLabel="Email Us Now" buttonHref={`mailto:${site.emails.info}`} />
+</BaseLayout>

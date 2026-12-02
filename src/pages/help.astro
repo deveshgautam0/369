@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import CtaSection from '../components/CtaSection.astro';
+---
+<BaseLayout title="Help Center | Three Sixty Nine" description="Get help with the Three Sixty Nine network, platform, and billing.">
+  <PageHero
+    title="How can we help?"
+    subtitle="Browse our knowledge base or contact our 24/7 support team."
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Help Center', href: '/help' }
+    ]}
+  />
+
+  <Section bg="white">
+    <div class="container">
+      <div class="grid-3">
+        <div class="card">
+          <h4 style="color:var(--ink)">Getting Started</h4>
+          <p style="color:var(--body)">Guides on setting up your first campaign and tracking pixel.</p>
+        </div>
+        <div class="card">
+          <h4 style="color:var(--ink)">Billing & Payouts</h4>
+          <p style="color:var(--body)">Information on Net-7 terms, payment methods, and tax forms.</p>
+        </div>
+        <div class="card">
+          <h4 style="color:var(--ink)">Technical Integration</h4>
+          <p style="color:var(--body)">API documentation, webhooks, and third-party tracker setup.</p>
+        </div>
+      </div>
+      <div style="margin-top:var(--space-9);text-align:center">
+        <h3>Can't find what you're looking for?</h3>
+        <a href="/contact" class="btn btn-primary">Contact Support</a>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

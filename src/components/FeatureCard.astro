@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import ImageSlot from './ImageSlot.astro';
+
+export interface Props {
+  icon: string;
+  title: string;
+  text: string;
+  image?: boolean;
+  variant?: string;
+  cardIcon?: string;
+}
+
+const { icon, title, text, image, variant, cardIcon } = Astro.props;
+---
+<article class="feature-card">
+  {image ? (
+    <ImageSlot variant="banner" icon={cardIcon ?? icon} alt={`${title} illustration`} category={title} />
+  ) : (
+    <Icon name={icon} size={22} />
+  )}
+  <h3>{title}</h3>
+  <p>{text}</p>
+</article>

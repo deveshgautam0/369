@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import FeatureList from '../components/FeatureList.astro';
+import CtaSection from '../components/CtaSection.astro';
+---
+<BaseLayout title="Fraud Prevention | Three Sixty Nine" description="Industry-leading fraud prevention technology. Ensuring you only pay for genuine, qualified pay-per-call leads.">
+  <PageHero
+    title="Uncompromising Fraud Protection."
+    subtitle="Our AI-powered fraud detection system filters out robocalls, duplicate callers, and low-intent traffic before it ever reaches your sales team."
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Fraud Prevention', href: '/fraud-prevention' }
+    ]}
+    cta={{ label: 'Get Started', href: '/contact', variant: 'btn-primary-dark' }}
+  />
+
+  <Section bg="white">
+    <div class="container">
+      <div class="grid-2" style="align-items:center">
+        <div>
+          <div class="section-head section-head--left">
+            <h2>How We Keep Your Campaigns Clean</h2>
+          </div>
+          <p>In pay-per-call marketing, call quality is everything. Wasting time on fraudulent or unqualified calls destroys your ROI and frustrates your sales team.</p>
+          <p>That's why Three Sixty Nine invests heavily in a multi-layered defense system. We combine real-time AI analysis with human quality assurance to guarantee the integrity of our network.</p>
+        </div>
+        <div>
+          <FeatureList items={[
+            { title: 'Voice Biometrics', text: 'identifies automated bots and soundboards' },
+            { title: 'Robocall Blocking', text: 'integration with global telecom blacklists' },
+            { title: 'Repeat Caller Filtering', text: 'blocks serial callers and duplicates' },
+            { title: 'Geo-Verification', text: 'validates caller location against IP and ANI data' }
+          ]} />
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <CtaSection title="Pay only for genuine calls" text="See how our protection works on your campaign." buttonLabel="Get Started" buttonHref="/contact" />
+</BaseLayout>

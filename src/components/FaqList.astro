@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+
+export interface Props {
+  items: { question: string; answer: string }[];
+}
+
+const { items } = Astro.props;
+---
+<div class="faq-list" data-reveal>
+  {items.map((item, i) => (
+    <div class="faq-item">
+      <button class="faq-button" aria-expanded={i === 0} aria-controls={`faq-panel-${i}`} id={`faq-btn-${i}`}>
+        {item.question}
+        <Icon name="chevron-down" size={20} />
+      </button>
+      <div id={`faq-panel-${i}`} class={`faq-panel${i === 0 ? ' open' : ''}`}>
+        <p>{item.answer}</p>
+      </div>
+    </div>
+  ))}
+</div>

@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import FeatureList from '../components/FeatureList.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import CtaSection from '../components/CtaSection.astro';
+---
+<BaseLayout title="For Affiliates | Three Sixty Nine" description="Monetize your traffic with top pay-per-call offers. Join the Three Sixty Nine affiliate network for high payouts and exclusive campaigns.">
+  <PageHero
+    title="Turn Your Traffic Into Cash."
+    subtitle="Get access to exclusive, top-converting pay-per-call offers across high-paying verticals. Guaranteed weekly payouts and dedicated support."
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'For Affiliates', href: '/affiliates' }
+    ]}
+    cta={{ label: 'Join the Network', href: '/contact', variant: 'btn-primary-dark' }}
+  />
+
+  <Section bg="white">
+    <div class="container">
+      <div class="grid-2" style="align-items:center">
+        <div>
+          <div class="section-head section-head--left">
+            <h2>Why Top Publishers Love Three Sixty Nine</h2>
+          </div>
+          <p>As an affiliate, your two biggest priorities are finding offers that convert and getting paid on time. We've built our entire network around ensuring you succeed at both.</p>
+          <p>We negotiate direct, exclusive deals with top advertisers in Insurance, Finance, Home Services, and more. This means you get the highest payouts in the industry without middlemen taking a cut.</p>
+        </div>
+        <div>
+          <FeatureList items={[
+            { title: 'Guaranteed Weekly Payouts', text: 'net-7 payments via Wire, PayPal, or ACH' },
+            { title: 'Exclusive Direct Offers', text: 'higher payouts and better conversion rates' },
+            { title: 'Real-Time Tracking', text: '100% transparent reporting on every call' },
+            { title: 'Free Creatives', text: 'landing pages, banners, and ad copy provided' }
+          ]} />
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section bg="soft">
+    <div class="container">
+      <div class="section-head">
+        <h2>Tools to Maximize Your ROI</h2>
+        <p>Our platform is designed to give media buyers the data they need</p>
+      </div>
+      <div class="grid-4">
+        <FeatureCard icon="chart-column" title="Advanced Dashboard" text="Track your earnings, EPC, call durations, and conversion rates in real-time. Granular reporting by campaign, sub-ID, and geographic location." />
+        <FeatureCard icon="phone-call" title="Dynamic Number Insertion" text="Use our DNI script to automatically swap phone numbers on your landing pages based on the traffic source, keyword, or campaign ID." />
+        <FeatureCard icon="route" title="API & Webhooks" text="Seamlessly integrate call data with your third-party trackers (Voluum, RedTrack) or CRM via our robust API and real-time postbacks." />
+        <FeatureCard icon="users" title="Dedicated AM" text="Your affiliate manager isn't just support — they are your growth partner. Get insider tips on top-converting geos, times, and ad copy." />
+      </div>
+    </div>
+  </Section>
+
+  <CtaSection title="Ready to Start Earning?" text="Join thousands of affiliates earning top dollar on the Three Sixty Nine network." buttonLabel="Apply Now" buttonHref="/contact" />
+</BaseLayout>

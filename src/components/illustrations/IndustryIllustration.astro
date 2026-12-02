@@ -1,0 +1,114 @@
+---
+import Icon from '../Icon.astro';
+
+export interface Props {
+  icon?: string;
+  chips?: string[];
+  alt: string;
+}
+
+const { icon = 'building-2', chips = ['Incoming call', 'Qualified call', 'Weekly payout'], alt } = Astro.props;
+---
+<div class="illustration industry" role="img" aria-label={alt}>
+  <svg class="rings" viewBox="0 0 220 220" fill="none">
+    <circle cx="110" cy="110" r="100" stroke="var(--border-dark)" stroke-width="1" opacity="0.3" />
+    <circle cx="110" cy="110" r="80" stroke="var(--border-dark)" stroke-width="1" opacity="0.15" />
+    <circle cx="110" cy="110" r="60" stroke="var(--border-dark)" stroke-width="1" opacity="0.08" />
+  </svg>
+  <div class="circle">
+    <Icon name={icon} size={56} class="industry-icon" />
+  </div>
+  <div class="chips">
+    {chips.map((chip, i) => {
+      const [label, isCheck] = chip.split('|');
+      return (
+        <div class={`chip${isCheck === 'check' ? ' chip-check' : ''}`} style={{ '--chip-top': `${20 + i * 70}px`, '--chip-left': i % 2 === 0 ? '10px' : 'auto', '--chip-right': i % 2 === 0 ? 'auto' : '10px' }}>
+          {isCheck === 'check' ? <Icon name="circle-check" size={14} class="chip-icon" /> : null}
+          <span>{label}</span>
+        </div>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  :global(.illustration.industry) {
+    background-color: var(--ink-2);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-card);
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  :global(.illustration.industry .rings) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 220px;
+    height: 220px;
+    pointer-events: none;
+  }
+  :global(.illustration.industry .circle) {
+    position: relative;
+    z-index: 2;
+    width: 128px;
+    height: 128px;
+    background-color: var(--brand-tint);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  :global(.illustration.industry .industry-icon) {
+    width: 56px;
+    height: 56px;
+    fill: var(--brand);
+    color: var(--brand);
+  }
+  :global(.illustration.industry .chips) {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    padding: var(--space-6);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  :global(.illustration.industry .chip) {
+    position: absolute;
+    background-color: var(--bg);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(11, 31, 29, 0.2);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 6px 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    top: var(--chip-top, 20px);
+    left: var(--chip-left, auto);
+    right: var(--chip-right, auto);
+    white-space: nowrap;
+    z-index: 3;
+  }
+  :global(.illustration.industry .chip-check .chip-icon) {
+    width: 14px;
+    height: 14px;
+    fill: var(--success);
+    color: var(--success);
+  }
+  :global(.illustration.industry .chip span) {
+    color: var(--ink);
+  }
+</style>

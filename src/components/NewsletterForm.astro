@@ -1,0 +1,18 @@
+---
+export interface Props {}
+---
+<form class="newsletter-form" data-form data-form-id="newsletter" novalidate>
+  <div class="form-group" style="margin-bottom:0">
+    <label style="display:none">Email address</label>
+    <input type="email" name="email" required placeholder="Enter your email" aria-label="Email address" />
+    <p class="form-error">Please enter a valid email address.</p>
+  </div>
+  <button type="submit" class="btn btn-primary-dark">Subscribe</button>
+  <div class="newsletter-checkbox">
+    <input type="checkbox" name="terms" id="newsletter-terms" required />
+    <label for="newsletter-terms" style="margin-bottom:0">
+      I agree to the <a class="link" href="/policy">Privacy Policy</a>.
+    </label>
+    <p class="form-error">You must agree to the Privacy Policy.</p>
+  </div>
+</form>

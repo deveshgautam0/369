@@ -1,0 +1,36 @@
+{
+  "pairs": [
+    { "fg": "body", "bg": "bg", "min": 4.5, "label": "Body text on background" },
+    { "fg": "muted", "bg": "bg", "min": 4.5, "label": "Muted text on background" },
+    { "fg": "ink", "bg": "bg", "min": 4.5, "label": "Nav links on background" },
+    { "fg": "body-on-dark", "bg": "ink", "min": 4.5, "label": "Footer links on dark footer" },
+    { "fg": "#fff", "bg": "brand", "min": 4.5, "label": "btn-primary rest" },
+    { "fg": "#fff", "bg": "brand-hover", "min": 4.5, "label": "btn-primary hover" },
+    { "fg": "#fff", "bg": "brand-press", "min": 4.5, "label": "btn-primary active" },
+    { "fg": "ink", "bg": "accent", "min": 4.5, "label": "btn-accent rest" },
+    { "fg": "#fff", "bg": "brand", "min": 4.5, "label": "btn-accent hover" },
+    { "fg": "#fff", "bg": "brand-press", "min": 4.5, "label": "btn-accent active" },
+    { "fg": "brand", "bg": "bg", "min": 4.5, "label": "btn-outline rest" },
+    { "fg": "brand-hover", "bg": "brand-tint", "min": 4.5, "label": "btn-outline hover" },
+    { "fg": "brand-press", "bg": "brand-tint-2", "min": 4.5, "label": "btn-outline active" },
+    { "fg": "ink", "bg": "accent", "min": 4.5, "label": "btn-primary-dark rest" },
+    { "fg": "ink", "bg": "#fff", "min": 4.5, "label": "btn-primary-dark hover" },
+    { "fg": "ink", "bg": "brand-tint", "min": 4.5, "label": "btn-primary-dark active" },
+    { "fg": "#fff", "bg": "ink", "min": 4.5, "label": "btn-outline-dark rest" },
+    { "fg": "ink", "bg": "#fff", "min": 4.5, "label": "btn-outline-dark hover" },
+    { "fg": "ink", "bg": "brand-tint", "min": 4.5, "label": "btn-outline-dark active" },
+    { "fg": "#fff", "bg": "brand", "min": 4.5, "label": "btn-submit rest" },
+    { "fg": "#fff", "bg": "brand-hover", "min": 4.5, "label": "btn-submit hover" },
+    { "fg": "#fff", "bg": "brand-press", "min": 4.5, "label": "btn-submit active" },
+    { "fg": "#fff", "bg": "ink", "min": 3.0, "label": "H1 text on dark hero (large)" },
+    { "fg": "body-on-dark", "bg": "ink", "min": 4.5, "label": "Body text on dark sections" }
+  ],
+  "buttonVariants": [
+    { "name": "btn-primary", "rest": { "bg": "brand", "fg": "#fff" }, "hover": { "bg": "brand-hover", "fg": "#fff" }, "active": { "bg": "brand-press", "fg": "#fff" } },
+    { "name": "btn-accent", "rest": { "bg": "accent", "fg": "ink" }, "hover": { "bg": "brand", "fg": "#fff" }, "active": { "bg": "brand-press", "fg": "#fff" } },
+    { "name": "btn-outline", "rest": { "bg": "transparent", "fg": "brand" }, "hover": { "bg": "brand-tint", "fg": "brand-hover" }, "active": { "bg": "brand-tint-2", "fg": "brand-press" } },
+    { "name": "btn-primary-dark", "rest": { "bg": "accent", "fg": "ink" }, "hover": { "bg": "#fff", "fg": "ink" }, "active": { "bg": "brand-tint", "fg": "ink" } },
+    { "name": "btn-outline-dark", "rest": { "bg": "transparent", "fg": "#fff" }, "hover": { "bg": "#fff", "fg": "ink" }, "active": { "bg": "brand-tint", "fg": "ink" } },
+    { "name": "btn-submit", "rest": { "bg": "brand", "fg": "#fff" }, "hover": { "bg": "brand-hover", "fg": "#fff" }, "active": { "bg": "brand-press", "fg": "#fff" } }
+  ]
+}

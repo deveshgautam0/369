@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import IndustryPage from '../components/IndustryPage.astro';
+import { industries } from '../data/industries.ts';
+---
+<BaseLayout title={industries.travel.title} description={industries.travel.desc}>
+  <IndustryPage data={industries.travel} />
+</BaseLayout>

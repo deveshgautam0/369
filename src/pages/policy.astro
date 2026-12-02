@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+---
+<BaseLayout title="Privacy Policy | Three Sixty Nine" description="Privacy Policy for the Three Sixty Nine network.">
+  <PageHero
+    title="Privacy Policy."
+    subtitle="Learn how we collect, use, and protect your data."
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Privacy Policy', href: '/policy' }
+    ]}
+  />
+
+  <Section bg="white">
+    <div class="container" style="max-width:760px">
+      <h3>1. Information Collection</h3>
+      <p>We collect information that you provide directly to us, such as when you create an account, fill out a form, or communicate with us. We also collect data related to your call campaigns for quality assurance and billing purposes.</p>
+      <h3>2. Use of Data</h3>
+      <p>The information we collect is used to route calls effectively, process payments, provide customer support, and improve our network's fraud prevention capabilities.</p>
+      <h3>3. Data Security</h3>
+      <p>We implement advanced security measures to maintain the safety of your personal information and call recordings. Access to sensitive data is strictly limited to authorized personnel.</p>
+    </div>
+  </Section>
+</BaseLayout>

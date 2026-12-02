@@ -1,0 +1,121 @@
+---
+import PageHero from './PageHero.astro';
+import Icon from './Icon.astro';
+import FeatureCard from './FeatureCard.astro';
+import StepCard from './StepCard.astro';
+import FeatureList from './FeatureList.astro';
+import ImageSlot from './ImageSlot.astro';
+import CtaSection from './CtaSection.astro';
+import Section from './Section.astro';
+import { type IndustryData } from '../data/industries.ts';
+
+export interface Props {
+  data: IndustryData;
+}
+
+const { data } = Astro.props;
+
+const heroIcons: Record<string, string> = {
+  insurance: 'umbrella',
+  finance: 'landmark',
+  homeServices: 'house',
+  realEstate: 'key',
+  travel: 'plane',
+  rehab: 'heart-pulse'
+};
+---
+<PageHero
+  title={data.hero.h1}
+  subtitle={data.hero.p}
+  breadcrumb={data.hero.breadcrumb}
+  cta={{ label: data.hero.primaryLabel, href: data.hero.primaryHref, variant: 'btn-primary-dark' }}
+  ctaSecondary={{ label: data.hero.secondaryLabel, href: data.hero.secondaryHref, variant: 'btn-outline-dark' }}
+  image={{ src: undefined, alt: `${data.hero.h1} illustration`, width: 440, height: 440, variant: 'industry', icon: heroIcons[data.key] ?? 'building-2', chips: ['Incoming call', 'Qualified call|check', 'Weekly payout'] }}
+  split
+/>
+
+<Section bg="white" class="industry-verticals">
+  <div class="container">
+    <div class="section-head">
+      <h2>{data.verticals.h2}</h2>
+      <p>{data.verticals.sub}</p>
+    </div>
+    <div class="grid-3">
+      {data.verticals.cards.map((card) => (
+        <FeatureCard icon={card.icon ?? 'building-2'} title={card.title} text={card.text} image={card.image === true} variant="banner" cardIcon={card.icon} />
+      ))}
+    </div>
+  </div>
+</Section>
+
+<Section bg="soft">
+  <div class="container">
+    <div class="section-head">
+      <h2>{data.how.h2}</h2>
+      <p>{data.how.sub}</p>
+    </div>
+    <div class="grid-3">
+      {data.how.steps.map((step, i) => (
+        <StepCard numeral={`0${i + 1}`} title={step.title} text={step.text} />
+      ))}
+    </div>
+  </div>
+</Section>
+
+<Section bg="white">
+  <div class="container">
+    <div style="display:flex;flex-direction:column;gap:var(--space-8)">
+      <div style="display:grid;grid-template-columns:1fr;gap:var(--space-8)">
+        <div>
+          <div class="section-head section-head--left">
+            <h2>{data.why.h2}</h2>
+          </div>
+          {data.why.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+          <FeatureList items={data.why.list} dark={false} />
+        </div>
+        <div>
+          <ImageSlot variant="dashboard" alt={`${data.hero.h1} dashboard`} />
+        </div>
+      </div>
+      <div class="industry-stats">
+        {data.stats.map((stat) => (
+          <div class="industry-stat" data-reveal>
+            <div class="number">{stat.number}</div>
+            <div class="label">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</Section>
+
+<Section bg="dark" class="industry-affiliates">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr;gap:var(--space-8)">
+      <div style="max-width:62ch">
+        <div class="section-head section-head--left">
+          <h2>{data.affiliates.h2}</h2>
+        </div>
+        {data.affiliates.paragraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+        <FeatureList items={data.affiliates.bullets} dark={true} />
+        <div style="margin-top:var(--space-7)">
+          <a class="btn btn-primary-dark" href="/contact">Join as Affiliate</a>
+        </div>
+      </div>
+      <div>
+        <ImageSlot variant="earnings" alt={`${data.hero.h1} earnings`} dark />
+      </div>
+    </div>
+  </div>
+</Section>
+
+<CtaSection
+  title={data.cta.h2}
+  text={data.cta.p}
+  buttonLabel="Get Started Now"
+  buttonHref="/contact"
+/>

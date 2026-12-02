@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import CtaSection from '../components/CtaSection.astro';
+import { site } from '../data/site.ts';
+---
+<BaseLayout title="Contact Support | Three Sixty Nine" description="Get in touch with the Three Sixty Nine support team.">
+  <PageHero
+    title="24/7 Dedicated Support."
+    subtitle="Whether you are an affiliate with a tracking issue or an advertiser scaling up, our team is online around the clock."
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Contact Support', href: '/support' }
+    ]}
+    cta={{ label: 'Open a Ticket', href: '/contact', variant: 'btn-primary-dark' }}
+  />
+
+  <Section bg="soft">
+    <div class="container">
+      <div class="grid-3">
+        <div class="card" style="text-align:center">
+          <h4 style="color:var(--ink)">Technical Support</h4>
+          <p style="color:var(--body)">For API integrations and tracking issues</p>
+          <p style="margin:0;color:var(--body)">{site.emails.support}</p>
+        </div>
+        <div class="card" style="text-align:center">
+          <h4 style="color:var(--ink)">Billing Department</h4>
+          <p style="color:var(--body)">For payout inquiries and tax forms</p>
+          <p style="margin:0;color:var(--body)">{site.emails.billing}</p>
+        </div>
+        <div class="card" style="text-align:center">
+          <h4 style="color:var(--ink)">Account Managers</h4>
+          <p style="color:var(--body)">For campaign optimizations</p>
+          <p style="margin:0;color:var(--body)">{site.emails.am}</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

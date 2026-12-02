@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import FeatureList from '../components/FeatureList.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import CtaSection from '../components/CtaSection.astro';
+---
+<BaseLayout title="For Advertisers | Three Sixty Nine" description="Generate high-intent, qualified calls with Three Sixty Nine. Pay only for calls that meet your specific criteria.">
+  <PageHero
+    title="Stop Buying Leads. Start Receiving Calls."
+    subtitle="Grow your business with exclusive, high-intent inbound calls. Our pay-per-call performance network connects you directly with consumers who are ready to buy."
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'For Advertisers', href: '/merchants' }
+    ]}
+    cta={{ label: 'Become an Advertiser', href: '/contact', variant: 'btn-primary-dark' }}
+  />
+
+  <Section bg="white">
+    <div class="container">
+      <div class="grid-2" style="align-items:center">
+        <div>
+          <div class="section-head section-head--left">
+            <h2>Why Advertisers Choose Three Sixty Nine</h2>
+          </div>
+          <p>Traditional digital marketing focuses on clicks and form fills. You spend thousands on ads, hoping a small percentage turn into leads, and an even smaller percentage actually pick up the phone when you call them back.</p>
+          <p>We flip the funnel. Instead of you chasing leads, we make the leads call you. Our publishers run targeted campaigns across search, social, and display. When a consumer shows high intent, they call a tracking number that routes directly to your sales floor.</p>
+        </div>
+        <div>
+          <FeatureList items={[
+            { title: '100% Inbound Calls', text: 'talk to consumers at peak intent' },
+            { title: 'Zero Risk Pricing', text: 'pay only for calls that meet your criteria' },
+            { title: 'Exclusive Leads', text: 'calls are never shared with competitors' },
+            { title: 'Total Control', text: 'set your geo, hours, and daily budgets' }
+          ]} />
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section bg="soft">
+    <div class="container">
+      <div class="section-head">
+        <h2>Features Built for Advertisers</h2>
+        <p>Everything you need to manage, track, and scale your call volume</p>
+      </div>
+      <div class="grid-3">
+        <FeatureCard icon="route" title="Custom IVR Pre-Screening" text="Filter out unqualified calls before they reach your team. Our intelligent IVR system asks qualifying questions and routes only the calls that pass your strict criteria." />
+        <FeatureCard icon="chart-column" title="Real-Time Dashboard" text="Monitor your campaign performance live. Track call volume, answer rates, average duration, and cost-per-acquisition in our transparent analytics dashboard." />
+        <FeatureCard icon="shield-check" title="Fraud Prevention" text="Our proprietary anti-fraud system uses machine learning, voice biometric analysis, and repeat caller detection to ensure you only pay for genuine, unique calls." />
+        <FeatureCard icon="phone-call" title="Call Recording" text="Every call is recorded and securely stored. Use recordings for quality assurance, sales training, and to seamlessly dispute unqualified calls with one click." />
+        <FeatureCard icon="map-pin" title="Granular Targeting" text="Specify exactly when and where you want calls. Target by state, zip code, time of day, and day of week to match your call center staffing and licensing." />
+        <FeatureCard icon="users" title="Dedicated Account Manager" text="Get white-glove service from an experienced account manager who actively monitors your campaigns, suggests optimizations, and helps you scale profitably." />
+      </div>
+    </div>
+  </Section>
+
+  <CtaSection title="Ready to Scale Your Sales?" text="Join 500+ advertisers who are growing their businesses with Three Sixty Nine." buttonLabel="Start Your Campaign" buttonHref="/contact" />
+</BaseLayout>

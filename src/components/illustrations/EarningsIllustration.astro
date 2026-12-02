@@ -1,0 +1,160 @@
+---
+import Icon from '../Icon.astro';
+
+export interface Props {
+  alt: string;
+  dark?: boolean;
+}
+
+const { alt, dark = false } = Astro.props;
+---
+<div class="illustration earnings" role="img" aria-label={alt} style={dark ? '--ill-frame-bg: var(--ink-2); --ill-frame-border: var(--border-dark); --ill-title-bg: rgba(255,255,255,0.06); --ill-text: var(--bg); --ill-muted: var(--body-on-dark); --ill-bar: var(--border-dark)' : '--ill-frame-bg: var(--bg); --ill-frame-border: var(--border); --ill-title-bg: var(--bg-soft); --ill-text: var(--ink); --ill-muted: var(--muted); --ill-bar: var(--bg-soft)'}>
+  <div class="window">
+    <div class="title-bar">
+      <div class="dots">
+        <div class="dot" />
+        <div class="dot" />
+        <div class="dot" />
+      </div>
+    </div>
+    <div class="content">
+      <div class="header">
+        <div class="title">Weekly payout</div>
+        <span class="chip">Net-7</span>
+      </div>
+      <div class="chart">
+        {[1, 1, 1, 1, 1, 1, 1].map((_, i) => (
+          <div class="bar" style={{ height: `${30 + i * 22}%`, backgroundColor: 'var(--brand)' }} />
+        ))}
+      </div>
+      <div class="rows">
+        {['phone-call', 'mail', 'wallet'].map((icon, i) => (
+          <div class="row">
+            <div class="row-icon"><Icon name={icon} size={16} /></div>
+            <div class="label-bar" />
+            <span class="paid-chip">Paid</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  :global(.illustration.earnings) {
+    width: 100%;
+    max-width: 560px;
+    height: 300px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+  :global(.illustration.earnings .window) {
+    width: 100%;
+    height: 100%;
+    background-color: var(--ill-frame-bg);
+    border: 1px solid var(--ill-frame-border);
+    border-radius: var(--radius-card);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  :global(.illustration.earnings .title-bar) {
+    height: 36px;
+    background-color: var(--ill-title-bg);
+    border-bottom: 1px solid var(--ill-frame-border);
+    display: flex;
+    align-items: center;
+    padding: 0 var(--space-3);
+  }
+  :global(.illustration.earnings .dots) {
+    display: flex;
+    gap: var(--space-2);
+  }
+  :global(.illustration.earnings .dot) {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--ill-muted);
+    opacity: 0.5;
+  }
+  :global(.illustration.earnings .content) {
+    flex: 1;
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    overflow: hidden;
+  }
+  :global(.illustration.earnings .header) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  :global(.illustration.earnings .title) {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ill-text);
+  }
+  :global(.illustration.earnings .chip) {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background-color: var(--ill-bar);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ill-text);
+  }
+  :global(.illustration.earnings .chart) {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-2);
+  }
+  :global(.illustration.earnings .bar) {
+    flex: 1;
+    border-radius: 4px 4px 0 0;
+    background-color: var(--brand);
+  }
+  :global(.illustration.earnings .rows) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  :global(.illustration.earnings .row) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  :global(.illustration.earnings .row-icon) {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background-color: var(--ill-bar);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  :global(.illustration.earnings .row-icon svg) {
+    width: 14px;
+    height: 14px;
+    fill: var(--ill-text);
+    color: var(--ill-text);
+    opacity: 0.9;
+  }
+  :global(.illustration.earnings .label-bar) {
+    flex: 1;
+    height: 14px;
+    background-color: var(--ill-bar);
+    border-radius: 6px;
+  }
+  :global(.illustration.earnings .paid-chip) {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background-color: rgba(21, 128, 61, 0.15);
+    color: var(--success);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+</style>

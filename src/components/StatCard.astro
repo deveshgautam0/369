@@ -1,0 +1,14 @@
+---
+export interface Props {
+  number: string;
+  label: string;
+  count?: number;
+  suffix?: string;
+}
+
+const { number, label, count, suffix } = Astro.props;
+---
+<div class="stat-card" data-reveal>
+  <div class="number counter" data-count={count} data-suffix={suffix}>{number}</div>
+  <div class="label">{label}</div>
+</div>

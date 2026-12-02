@@ -1,0 +1,198 @@
+---
+import Icon from './Icon.astro';
+import { nav } from '../data/nav.ts';
+import { site } from '../data/site.ts';
+---
+<footer class="site-footer" aria-label="Footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="display:flex;align-items:center;gap:var(--space-2);text-decoration:none">
+        <Icon name="briefcase" size={22} class="logo-mark" style="fill:#fff;color:#fff" />
+        <span class="wordmark" style="color:#fff">Three Sixty Nine</span>
+      </div>
+      <p>{site.address}</p>
+      <a href={`mailto:${site.emails.info}`} class="link" style="color:#fff">${site.emails.info}</a>
+      <a href="/terms" class="link" style="color:var(--body-on-dark)">Terms and Conditions</a>
+      <a href="/policy" class="link" style="color:var(--body-on-dark)">Privacy Policy</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        {nav.product.items.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+        <li><a href="/support">24/7 Support</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Industries</h4>
+      <ul>
+        {nav.industries.items.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contacts</a></li>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/careers">Careers</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="/help">Help Center</a></li>
+        <li><a href="/support">Contact Support</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Follow</h4>
+      <div class="footer-socials">
+        <a href={site.socials.facebook} aria-label="Facebook" rel="nofollow">
+          <Icon name="facebook" size={20} />
+        </a>
+        <a href={site.socials.instagram} aria-label="Instagram" rel="nofollow">
+          <Icon name="instagram" size={20} />
+        </a>
+        <a href={site.socials.twitter} aria-label="Twitter" rel="nofollow">
+          <Icon name="twitter" size={20} />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    Copyright © 2024&ndash;2026 Three Sixty Nine. All rights reserved. | threesixtynine.co.uk
+  </div>
+</footer>
+
+<style>
+  :global(.site-footer) {
+    background: var(--ink);
+    color: var(--body-on-dark);
+    border-top: 3px solid var(--accent);
+    padding-top: var(--space-10);
+    padding-bottom: var(--space-8);
+  }
+  :global(.footer-grid) {
+    display: grid;
+    gap: var(--space-8);
+    grid-template-columns: 1fr;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  @media (min-width: 768px) {
+    :global(.footer-grid) {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-9);
+      padding: 0 var(--space-5);
+    }
+  }
+  :global(.footer-brand .wordmark) {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+  }
+  :global(.footer-brand p) {
+    color: var(--body-on-dark);
+    max-width: none;
+    margin-bottom: var(--space-4);
+  }
+  :global(.footer-brand a.link) {
+    color: var(--body-on-dark);
+    text-decoration: underline;
+  }
+  :global(.footer-brand a.link:hover) {
+    color: #fff;
+    text-decoration: none;
+  }
+  :global(.footer-col h4) {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--brand-bright);
+    font-weight: 700;
+    margin-bottom: var(--space-6);
+    font-family: var(--font-heading);
+  }
+  :global(.footer-col ul) {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  :global(.footer-col a) {
+    color: var(--body-on-dark);
+    font-size: 15px;
+    text-decoration: none;
+  }
+  :global(.footer-col a:hover) {
+    color: #fff;
+  }
+  :global(.footer-socials) {
+    display: flex;
+    gap: var(--space-4);
+  }
+  :global(.footer-socials a) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border-dark);
+  }
+  :global(.footer-socials a svg) {
+    width: 20px;
+    height: 20px;
+    fill: #fff;
+    color: #fff;
+  }
+  :global(.footer-socials a:hover) {
+    background: #fff;
+  }
+  :global(.footer-socials a:hover svg) {
+    fill: var(--ink);
+    color: var(--ink);
+  }
+  :global(.footer-bottom) {
+    border-top: 1px solid var(--border-dark);
+    margin-top: var(--space-10);
+    padding-top: var(--space-6);
+    text-align: center;
+    font-size: 14px;
+    color: var(--body-on-dark);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  @media (min-width: 768px) {
+    :global(.footer-bottom) {
+      padding: 0 var(--space-5);
+    }
+  }
+  @media (max-width: 767px) {
+    :global(.footer-grid) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-6);
+    }
+    :global(.footer-brand) {
+      grid-column: 1 / -1;
+      border-bottom: 1px solid var(--border-dark);
+      padding-bottom: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+  }
+</style>

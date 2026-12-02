@@ -1,0 +1,48 @@
+---
+import IndustryIllustration from './illustrations/IndustryIllustration.astro';
+import DashboardIllustration from './illustrations/DashboardIllustration.astro';
+import EarningsIllustration from './illustrations/EarningsIllustration.astro';
+import BannerIllustration from './illustrations/BannerIllustration.astro';
+import NetworkIllustration from './illustrations/NetworkIllustration.astro';
+
+export interface Props {
+  variant?: 'industry' | 'dashboard' | 'earnings' | 'banner' | 'network';
+  icon?: string;
+  chips?: string[];
+  category?: string;
+  alt: string;
+  src?: string;
+  width?: number;
+  height?: number;
+  dark?: boolean;
+}
+
+const { variant, icon, chips, category, alt, src, width, height, dark } = Astro.props;
+
+const illustrations: Record<string, typeof Astro.Component> = {
+  industry: IndustryIllustration,
+  dashboard: DashboardIllustration,
+  earnings: EarningsIllustration,
+  banner: BannerIllustration,
+  network: NetworkIllustration
+};
+
+const Illustration = illustrations[variant ?? 'banner'];
+---
+{src ? (
+  <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" style="object-fit:cover;border-radius:12px;display:block;width:100%;height:100%" />
+) : Illustration ? (
+  <Illustration {icon} {chips} {category} {alt} {dark} />
+) : (
+  <div role="img" aria-label={alt} style="width:100%;height:100%;background:var(--brand-tint);border:1px solid var(--brand-tint-2);border-radius:var(--radius-card);display:flex;align-items:center;justify-content:center" />
+)}
+
+<style>
+  :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-card);
+    display: block;
+  }
+</style>

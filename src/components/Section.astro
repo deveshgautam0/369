@@ -1,0 +1,26 @@
+---
+export interface Props {
+  bg?: 'white' | 'soft' | 'mist' | 'dark';
+  class?: string;
+  id?: string;
+  title?: string;
+  subtitle?: string;
+}
+
+const { bg = 'white', class: className, id, title, subtitle } = Astro.props;
+
+const sectionClass = [
+  'section',
+  bg === 'white' ? '' : `section--${bg}`,
+  className
+].filter(Boolean).join(' ');
+---
+<section id={id} class={sectionClass}>
+  {title || subtitle ? (
+    <div class="section-head">
+      {title && <h2>{title}</h2>}
+      {subtitle && <p>{subtitle}</p>}
+    </div>
+  ) : null}
+  <slot />
+</section>

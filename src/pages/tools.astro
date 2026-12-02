@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import FeatureList from '../components/FeatureList.astro';
+import CtaSection from '../components/CtaSection.astro';
+---
+<BaseLayout title="Marketing Tools | Three Sixty Nine" description="Powerful marketing tools for pay-per-call affiliates. Dynamic Number Insertion, API integration, and real-time tracking.">
+  <PageHero
+    title="Tools That Drive Performance."
+    subtitle="Gain total visibility into your campaigns with our suite of tracking and optimization tools built specifically for performance marketers."
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'Marketing Tools', href: '/tools' }
+    ]}
+  />
+
+  <Section bg="white">
+    <div class="container">
+      <div class="grid-2" style="align-items:center">
+        <div>
+          <div class="section-head section-head--left">
+            <h2>Technology That Scales Your ROI</h2>
+          </div>
+          <p>Operating blindly kills profitability. Our proprietary platform gives you granular control and transparent tracking so you know exactly which keywords, ads, and landing pages are driving revenue.</p>
+        </div>
+        <div>
+          <FeatureList items={[
+            { title: 'Dynamic Number Insertion (DNI)', text: 'swap numbers dynamically' },
+            { title: 'API & Webhooks', text: 'integrate with Voluum, RedTrack, and more' },
+            { title: 'Real-Time Analytics', text: 'live dashboards and custom reports' },
+            { title: 'Pre-Tested Creatives', text: 'access high-converting landing pages' }
+          ]} />
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <CtaSection title="Want to see the platform?" text="Talk to our team and get set up in 24 hours." buttonLabel="Get Started" buttonHref="/contact" />
+</BaseLayout>

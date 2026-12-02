@@ -1,0 +1,32 @@
+---
+export interface Props {
+  name: string;
+  size?: number;
+}
+
+const { name, size = 20 } = Astro.props;
+
+const icons = import.meta.glob('../assets/icons/*.svg', { query: '?raw', import: 'default', eager: true });
+
+const iconAliases: Record<string, string> = {};
+
+const src = icons[`../assets/icons/${name}.svg`] as string | undefined;
+
+const fallback = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>`;
+
+const html = src ?? fallback;
+---
+<span class="icon" style={{ '--s': `${size}px` }} set:html={html} />
+
+<style>
+  .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .icon svg {
+    width: var(--s, 20px);
+    height: var(--s, 20px);
+    display: block;
+  }
+</style>

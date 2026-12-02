@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three Sixty Nine — CMS</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #F3F8F7; color: #0B1F1D; }
+    .app { display: flex; height: 100vh; overflow: hidden; }
+    .sidebar { width: 260px; background: #fff; border-right: 1px solid #D3E3E0; display: flex; flex-direction: column; }
+    .sidebar h2 { padding: 16px; font-size: 18px; font-weight: 700; color: #0F766E; border-bottom: 1px solid #D3E3E0; }
+    .nav { flex: 1; overflow-y: auto; padding: 8px 0; }
+    .nav-item { padding: 10px 16px; cursor: pointer; border-left: 3px solid transparent; transition: all 0.15s; font-size: 14px; }
+    .nav-item:hover { background: #E3F3F0; border-left-color: #0F766E; color: #0F766E; }
+    .nav-item.active { background: #CDE8E3; border-left-color: #0F766E; color: #0B1F1D; font-weight: 600; }
+    .main { flex: 1; overflow-y: auto; padding: 24px; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .toolbar h1 { font-size: 20px; font-weight: 700; color: #0B1F1D; }
+    .status { padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+    .status.ok { background: #E3F3F0; color: #0F766E; }
+    .status.error { background: #FDECEA; color: #B91C1C; }
+    .status.saving { background: #FFF7E6; color: #F5A524; }
+    .editor-card { background: #fff; border: 1px solid #D3E3E0; border-radius: 12px; padding: 24px; max-width: 900px; }
+    .editor-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 12px; color: #0B1F1D; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; color: #5A706C; margin-bottom: 6px; }
+    .field input, .field textarea { width: 100%; padding: 10px 12px; border: 1px solid #D3E3E0; border-radius: 8px; font-size: 14px; font-family: inherit; }
+    .field textarea { min-height: 100px; resize: vertical; }
+    .field input:focus, .field textarea:focus { outline: 3px solid #F5A524; outline-offset: 2px; border-color: #F5A524; }
+    .btn { background: #0F766E; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn:hover { background: #0B5F58; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .collections { margin-bottom: 20px; }
+    .collection-item { padding: 10px 16px; border-bottom: 1px solid #E9F3F1; cursor: pointer; font-size: 14px; }
+    .collection-item:hover { background: #E3F3F0; }
+    .json-view { background: #0B1F1D; color: #5EEAD4; padding: 16px; border-radius: 8px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; max-height: 300px; overflow-y: auto; margin-top: 12px; border: 1px solid #254543; }
+    .empty { padding: 40px; text-align: center; color: #5A706C; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h2>Three Sixty Nine CMS</h2>
+      <div class="nav" id="nav"></div>
+    </aside>
+    <main class="main">
+      <div class="toolbar">
+        <h1 id="pageTitle">CMS</h1>
+        <div class="status ok" id="status">Connected</div>
+      </div>
+
+      <div id="editor" class="editor-card">
+        <div class="empty">Select a collection item from the left to edit.</div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const API = 'http://localhost:4322/api/cms';
+    const navEl = document.getElementById('nav');
+    const editorEl = document.getElementById('editor');
+    const titleEl = document.getElementById('pageTitle');
+    const statusEl = document.getElementById('status');
+
+    let files = [];
+    let currentFile = null;
+    let currentData = null;
+
+    async function setStatus(msg, type = 'ok') {
+      statusEl.textContent = msg;
+      statusEl.className = `status ${type}`;
+    }
+
+    async function loadFiles() {
+      try {
+        const res = await fetch(`${API}/files`);
+        const data = await res.json();
+        files = data.files || [];
+        renderNav();
+      } catch (e) {
+        setStatus('Cannot connect to CMS API. Start: node src/scripts/cms-server.js', 'error');
+      }
+    }
+
+    function getLabel(path) {
+      const parts = path.split('/');
+      return parts[parts.length - 1].replace('.json', '');
+    }
+
+    function renderNav() {
+      navEl.innerHTML = '';
+      files.forEach((f, i) => {
+        const div = document.createElement('div');
+        div.className = `nav-item${i === 0 ? ' active' : ''}`;
+        div.textContent = getLabel(f);
+        div.onclick = () => loadFile(f);
+        navEl.appendChild(div);
+      });
+      if (files.length > 0) loadFile(files[0]);
+    }
+
+    async function loadFile(path) {
+      currentFile = path;
+      titleEl.textContent = getLabel(path);
+      document.querySelectorAll('.nav-item').forEach((el, i) => {
+        el.classList.toggle('active', files[i] === path);
+      });
+      try {
+        const res = await fetch(`${API}/file/${encodeURIComponent(path)}`);
+        currentData = await res.json();
+        renderEditor(currentData);
+        setStatus('Loaded', 'ok');
+      } catch (e) {
+        setStatus('Failed to load', 'error');
+      }
+    }
+
+    function renderEditor(data) {
+      editorEl.innerHTML = '';
+      const h3 = document.createElement('h3');
+      h3.textContent = `Editing: ${currentFile}`;
+      editorEl.appendChild(h3);
+
+      const form = document.createElement('form');
+      form.id = 'cmsForm';
+
+      if (typeof data === 'object' && data !== null && !Array.isArray(data)) {
+        Object.keys(data).forEach(key => {
+          const field = document.createElement('div');
+          field.className = 'field';
+          const label = document.createElement('label');
+          label.textContent = key;
+          field.appendChild(label);
+
+          const value = data[key];
+          let input;
+          if (typeof value === 'string' && value.length > 100) {
+            input = document.createElement('textarea');
+            input.value = value;
+          } else if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
+            input = document.createElement('input');
+            input.type = typeof value === 'boolean' ? 'checkbox' : 'text';
+            if (typeof value === 'boolean') input.checked = value; else input.value = String(value);
+          } else if (Array.isArray(value)) {
+            input = document.createElement('textarea');
+            input.value = JSON.stringify(value, null, 2);
+            input.style.fontFamily = 'ui-monospace, monospace';
+            input.style.fontSize = '12px';
+          } else {
+            input = document.createElement('textarea');
+            input.value = JSON.stringify(value, null, 2);
+            input.style.fontFamily = 'ui-monospace, monospace';
+            input.style.fontSize = '12px';
+          }
+          field.appendChild(input);
+          form.appendChild(field);
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = JSON.stringify(data, null, 2);
+        ta.style.width = '100%';
+        ta.style.height = '400px';
+        ta.style.fontFamily = 'ui-monospace, monospace';
+        ta.style.fontSize = '12px';
+        form.appendChild(ta);
+      }
+
+      const saveBtn = document.createElement('button');
+      saveBtn.type = 'submit';
+      saveBtn.className = 'btn';
+      saveBtn.textContent = 'Save Changes';
+      form.appendChild(saveBtn);
+
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Saving...';
+        setStatus('Saving...', 'saving');
+
+        const newData = {};
+        const inputs = form.querySelectorAll('input, textarea');
+        let idx = 0;
+        const keys = Object.keys(data);
+        keys.forEach(key => {
+          const input = inputs[idx++];
+          if (input.type === 'checkbox') {
+            newData[key] = input.checked;
+          } else {
+            try {
+              newData[key] = JSON.parse(input.value);
+            } catch {
+              newData[key] = input.value;
+            }
+          }
+        });
+
+        try {
+          const res = await fetch(`${API}/file/${encodeURIComponent(currentFile)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newData)
+          });
+          if (res.ok) {
+            currentData = newData;
+            setStatus('Saved', 'ok');
+          } else {
+            setStatus('Save failed', 'error');
+          }
+        } catch (e) {
+          setStatus('Save error', 'error');
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Save Changes';
+        }
+      };
+
+      editorEl.appendChild(form);
+
+      // Raw JSON view
+      const rawLabel = document.createElement('label');
+      rawLabel.textContent = 'Raw JSON';
+      rawLabel.style.display = 'block';
+      rawLabel.style.marginTop = '20px';
+      rawLabel.style.fontSize = '13px';
+      rawLabel.style.fontWeight = '600';
+      rawLabel.style.color = '#5A706C';
+      editorEl.appendChild(rawLabel);
+
+      const raw = document.createElement('div');
+      raw.className = 'json-view';
+      raw.textContent = JSON.stringify(data, null, 2);
+      editorEl.appendChild(raw);
+    }
+
+    loadFiles();
+  </script>
+</body>
+</html>

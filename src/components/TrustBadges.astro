@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site.ts';
+
+const badges = site.badges;
+---
+<section class="trust-badges" aria-label="Trust badges">
+  <div class="container">
+    {badges.map((badge) => (
+      <div class={`badge${badge.stars ? ' stars' : ''}`}>
+        {badge.stars && [1, 2, 3, 4, 5].map(() => (
+          <Icon name="star" size={14} class="star" />
+        ))}
+        <strong>{badge.title}</strong>
+        <span class="source">· {badge.source}</span>
+      </div>
+    ))}
+  </div>
+</section>

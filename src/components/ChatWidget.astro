@@ -1,0 +1,133 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site.ts';
+---
+<div class="chat-widget">
+  <button class="chat-button" aria-label="Chat with us" aria-haspopup="dialog" aria-expanded="false">
+    <Icon name="message-circle" size={26} />
+  </button>
+  <span class="chat-label" id="chat-label">Chat with us</span>
+
+  <div class="chat-panel chat-hidden" id="chat-panel" role="dialog" aria-modal="true" aria-labelledby="chat-title">
+    <div class="chat-panel-header">
+      <h3 id="chat-title">Chat with us</h3>
+      <button class="chat-close" aria-label="Close chat">×</button>
+    </div>
+    <div class="chat-body">
+      <p>Hi! How can we help you today?</p>
+    </div>
+    <div class="chat-footer">
+      <a href={`mailto:${site.emails.info}`} class="btn btn-submit">Send us an email</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  :global(.chat-widget) {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1000;
+  }
+  :global(.chat-button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: var(--brand);
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 8px 16px rgba(15, 118, 110, 0.35);
+  }
+  :global(.chat-button svg) {
+    width: 26px;
+    height: 26px;
+    fill: #fff;
+    color: #fff;
+  }
+  :global(.chat-label) {
+    position: absolute;
+    top: 50%;
+    right: 72px;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    background: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms;
+  }
+  :global(.chat-panel) {
+    position: absolute;
+    bottom: 96px;
+    right: 0;
+    width: 320px;
+    height: 420px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    transform: translateY(20px);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 180ms, opacity 180ms, visibility 180ms;
+  }
+  :global(.chat-panel.open) {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+  :global(.chat-panel-header) {
+    background: var(--ink);
+    color: #fff;
+    padding: var(--space-5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+  }
+  :global(.chat-panel-header h3) {
+    color: #fff;
+    font-size: 17px;
+    margin: 0;
+  }
+  :global(.chat-close) {
+    background: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-size: 20px;
+    line-height: 1;
+    padding: var(--space-2);
+  }
+  :global(.chat-body) {
+    padding: var(--space-5);
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  :global(.chat-body p) {
+    color: var(--body);
+    margin: 0;
+    max-width: none;
+  }
+  :global(.chat-footer) {
+    padding: var(--space-5);
+    border-top: 1px solid var(--border);
+  }
+  :global(.chat-hidden) {
+    display: none !important;
+  }
+</style>

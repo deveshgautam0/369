@@ -1,0 +1,155 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import ImageSlot from './ImageSlot.astro';
+
+export interface BreadcrumbItem {
+  label: string;
+  href: string;
+}
+
+export interface Cta {
+  label: string;
+  href: string;
+  variant?: string;
+}
+
+export interface Props {
+  title: string;
+  subtitle: string;
+  breadcrumb: BreadcrumbItem[];
+  cta?: Cta;
+  ctaSecondary?: Cta;
+  image?: { src?: string; alt: string; width: number; height: number; label: string; variant?: string };
+  split?: boolean;
+}
+
+const { title, subtitle, breadcrumb, cta, ctaSecondary, image, split = false } = Astro.props;
+---
+<section class={`page-hero section--dark${split ? ' split' : ''}`} data-reveal>
+  <div class="container">
+    {split ? (
+      <div class="hero-grid">
+        <div class="hero-text">
+          <Breadcrumbs items={breadcrumb} />
+          <h1>{title}</h1>
+          <p>{subtitle}</p>
+          <div class="hero-actions">
+            {cta && (
+              <a class={`btn ${cta.variant ?? 'btn-primary-dark'}`} href={cta.href}>{cta.label}</a>
+            )}
+            {ctaSecondary && (
+              <a class={`btn ${ctaSecondary.variant ?? 'btn-outline-dark'}`} href={ctaSecondary.href}>{ctaSecondary.label}</a>
+            )}
+          </div>
+        </div>
+        {image && (
+          <div class="hero-image">
+            <ImageSlot src={image.src} alt={image.alt} variant={image.variant ?? 'industry'} icon={image.icon} chips={image.chips} width={image.width} height={image.height} label={image.label} />
+          </div>
+        )}
+      </div>
+    ) : (
+      <>
+        <Breadcrumbs items={breadcrumb} />
+        <h1>{title}</h1>
+        <p>{subtitle}</p>
+        <div class="hero-actions">
+          {cta && (
+            <a class={`btn ${cta.variant ?? 'btn-accent'}`} href={cta.href}>{cta.label}</a>
+          )}
+          {ctaSecondary && (
+            <a class={`btn ${ctaSecondary.variant ?? 'btn-outline'}`} href={ctaSecondary.href}>{ctaSecondary.label}</a>
+          )}
+        </div>
+        {image && (
+          <div class="hero-image hero-image--stacked">
+            <ImageSlot src={image.src} alt={image.alt} variant={image.variant ?? 'industry'} icon={image.icon} chips={image.chips} width={image.width} height={image.height} label={image.label} />
+          </div>
+        )}
+      </>
+    )}
+  </div>
+</section>
+
+<style>
+  :global(.page-hero) {
+    background: var(--ink);
+    color: #fff;
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+  @media (min-width: 768px) {
+    :global(.page-hero) {
+      padding-top: 72px;
+      padding-bottom: 72px;
+    }
+  }
+  :global(.page-hero .container) {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+  }
+  @media (min-width: 768px) {
+    :global(.page-hero .container) {
+      padding: 0 var(--space-5);
+    }
+  }
+  :global(.page-hero h1) {
+    color: #fff;
+    font-size: clamp(34px, 6vw, 56px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-4);
+    overflow-wrap: anywhere;
+  }
+  :global(.page-hero p) {
+    color: var(--body-on-dark);
+    max-width: 62ch;
+    margin-bottom: var(--space-7);
+  }
+  :global(.hero-actions) {
+    display: flex;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+  :global(.page-hero.split .hero-grid) {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    :global(.page-hero.split .hero-grid) {
+      grid-template-columns: 1.15fr 1fr;
+      column-gap: var(--space-9);
+    }
+  }
+  :global(.page-hero.split .hero-grid > *) {
+    min-width: 0;
+  }
+  :global(.page-hero.split .hero-image) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  @media (min-width: 900px) {
+    :global(.page-hero.split .hero-image) {
+      justify-content: flex-end;
+    }
+  }
+  :global(.page-hero.split .hero-image img),
+  :global(.page-hero.split .hero-image .illustration) {
+    width: 100%;
+    max-width: 440px;
+  }
+  :global(.page-hero.split .hero-image--stacked) {
+    justify-content: flex-start;
+    margin-top: var(--space-7);
+  }
+  @media (min-width: 900px) {
+    :global(.page-hero.split .hero-image--stacked) {
+      margin-top: 0;
+      justify-content: flex-end;
+    }
+  }
+</style>

@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import FeatureList from '../components/FeatureList.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import StepCard from '../components/StepCard.astro';
+import StatCard from '../components/StatCard.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+import CtaSection from '../components/CtaSection.astro';
+import { site } from '../data/site.ts';
+
+const B = 'Three Sixty Nine';
+---
+<BaseLayout title="About Us | Three Sixty Nine" description="Learn about Three Sixty Nine — the leading pay-per-call performance marketing network. Discover our mission, team, and story.">
+  <PageHero
+    title="About {B}".replace('{B}', B)
+    subtitle="We're building the future of performance marketing — one qualified call at a time."
+    breadcrumb={[
+      { label: 'Home', href: '/' },
+      { label: 'About Us', href: '/about' }
+    ]}
+  />
+
+  <Section bg="white">
+    <div class="container">
+      <div class="grid-2" style="align-items:center">
+        <div>
+          <div class="section-head section-head--left">
+            <h2>Our Story</h2>
+          </div>
+          <p>{B} was founded with a bold vision: to revolutionize how businesses acquire customers through performance-based marketing. We have grown into a global network connecting advertisers with high-intent consumers.</p>
+          <p>Our founders recognized that traditional advertising was broken — businesses were paying for impressions and clicks that rarely converted. We built a pay-per-call model that ensures every dollar spent drives real, measurable results.</p>
+          <FeatureList items={[
+            { title: 'Founded with a mission to transform affiliate marketing', text: '' },
+            { title: 'Grew from a handful of partners to 2,000+ active partners', text: '' },
+            { title: 'Processed over 5 million qualified calls for 500+ advertisers', text: '' },
+            { title: 'Expanded operations to serve clients across 3 continents', text: '' }
+          ]} />
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section bg="soft">
+    <div class="container">
+      <div class="section-head">
+        <h2>What Drives Us</h2>
+        <p>Our core principles guide every decision we make</p>
+      </div>
+      <div class="grid-3">
+        <FeatureCard icon="route" title="Our Mission" text="To empower businesses of all sizes with performance-driven marketing solutions that deliver measurable ROI. We connect the right customers with the right businesses at the right time." />
+        <FeatureCard icon="users" title="Our Vision" text="To become the world's most trusted performance marketing network, where every marketing dollar generates real value and every partner achieves sustainable, scalable growth." />
+        <FeatureCard icon="shield-check" title="Our Values" text="Transparency, innovation, and partnership are at our core. We believe in honest reporting, cutting-edge technology, and treating every affiliate and advertiser as a true partner." />
+      </div>
+    </div>
+  </Section>
+
+  <Section bg="dark" style="text-align:center">
+    <div class="container">
+      <div class="section-head">
+        <h2>{B} by the Numbers</h2>
+        <p>Metrics that showcase our impact on the performance marketing landscape</p>
+      </div>
+      <div class="grid-4" style="justify-items:center">
+        <StatCard number="5M+" label="Calls Processed" count={5} suffix="M+" />
+        <StatCard number="2,000+" label="Active Partners" count={2000} suffix="+" />
+        <StatCard number="500+" label="Advertisers" count={500} suffix="+" />
+        <StatCard number="98%" label="Client Satisfaction" count={98} suffix="%" />
+      </div>
+    </div>
+  </Section>
+
+  <Section bg="white">
+    <div class="container">
+      <div class="grid-2" style="align-items:center">
+        <div>
+          <div class="section-head section-head--left">
+            <h2>What Makes Us Different</h2>
+          </div>
+          <p>Unlike traditional affiliate networks that focus purely on volume, {B} is built around quality. Our proprietary call-matching technology ensures advertisers receive only the most relevant, high-intent leads — resulting in conversion rates that outperform industry averages by 3x.</p>
+          <p>We invest heavily in anti-fraud technology, real-time analytics, and dedicated account management to ensure every partner in our network achieves their goals.</p>
+          <a href="/contact" class="btn btn-primary" style="margin-top:var(--space-6)">Partner With Us</a>
+        </div>
+        <div>
+          <ImageSlot variant="network" alt="Network hub and spoke" />
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section bg="soft">
+    <div class="container">
+      <div class="section-head">
+        <h2>Our Leadership Team</h2>
+        <p>Meet the people driving innovation in performance marketing</p>
+      </div>
+      <div class="grid-4">
+        {site.team.map((member) => (
+          <div class="card" style="display:flex;flex-direction:column;gap:var(--space-4);text-align:center;padding:var(--space-4) var(--space-4) var(--space-6) var(--space-4)">
+            <div style="width:44px;height:44px;border-radius:50%;background:var(--brand-tint);display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-4) auto">
+              <span style="font-weight:700;color:var(--brand);font-size:16px">{member.initials}</span>
+            </div>
+            <h4 style="color:var(--ink)">{member.name}</h4>
+            <p style="font-size:14px;color:var(--muted);margin-bottom:0">{member.role}</p>
+            <p style="color:var(--body);font-size:14px">{member.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </Section>
+
+  <Section bg="white">
+    <div class="container">
+      <div class="section-head">
+        <h2>What Our Partners Say</h2>
+        <p>Real feedback from advertisers and affiliates in our network</p>
+      </div>
+      <div class="grid-3">
+        <div class="card" style="display:flex;flex-direction:column;gap:var(--space-4)">
+          <div style="font-size:32px;color:var(--brand);line-height:1">“</div>
+          <p style="color:var(--body)">{B} transformed our customer acquisition strategy. We went from spending thousands on PPC with poor ROI to getting guaranteed qualified calls. Our conversion rate jumped 340%.</p>
+          <div style="display:flex;align-items:center;gap:var(--space-3)">
+            <div style="width:32px;height:32px;border-radius:50%;background:var(--brand-tint);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <span style="font-weight:700;color:var(--brand);font-size:13px">IO</span>
+            </div>
+            <div>
+              <div style="font-weight:600;color:var(--ink)">Client Name</div>
+              <div style="font-size:13px;color:var(--muted)">Insurance Agency Owner</div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:var(--space-4)">
+          <div style="font-size:32px;color:var(--brand);line-height:1">“</div>
+          <p style="color:var(--body)">As an affiliate, the weekly payouts and exclusive offers make all the difference. I've been with other networks — none come close to the support and earnings I get here.</p>
+          <div style="display:flex;align-items:center;gap:var(--space-3)">
+            <div style="width:32px;height:32px;border-radius:50%;background:var(--brand-tint);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <span style="font-weight:700;color:var(--brand);font-size:13px">DM</span>
+            </div>
+            <div>
+              <div style="font-weight:600;color:var(--ink)">Client Name</div>
+              <div style="font-size:13px;color:var(--muted)">Digital Marketing Publisher</div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:var(--space-4)">
+          <div style="font-size:32px;color:var(--brand);line-height:1">“</div>
+          <p style="color:var(--body)">The fraud prevention system is best-in-class. We haven't had a single fraudulent call charge in over a year. Their AI detection catches everything before it reaches us.</p>
+          <div style="display:flex;align-items:center;gap:var(--space-3)">
+            <div style="width:32px;height:32px;border-radius:50%;background:var(--brand-tint);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <span style="font-weight:700;color:var(--brand);font-size:13px">HS</span>
+            </div>
+            <div>
+              <div style="font-weight:600;color:var(--ink)">Client Name</div>
+              <div style="font-size:13px;color:var(--muted)">Home Services CEO</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <CtaSection title="Ready to Join Our Network?" text="Whether you're an advertiser looking for qualified leads or a publisher ready to monetize your traffic — we'd love to work with you." buttonLabel="Get Started Today" buttonHref="/contact" />
+</BaseLayout>
