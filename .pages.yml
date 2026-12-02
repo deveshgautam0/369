@@ -5,71 +5,6 @@ media:
     output: /uploads
 
 content:
-  - name: blog
-    label: Blog Posts
-    type: collection
-    path: src/data/cms/blog
-    fields:
-      - name: id
-        label: ID
-        type: string
-        required: true
-      - name: category
-        label: Category
-        type: string
-        required: true
-      - name: title
-        label: Title
-        type: string
-        required: true
-      - name: excerpt
-        label: Excerpt
-        type: text
-        required: true
-      - name: image
-        label: Image
-        type: image
-        required: false
-      - name: href
-        label: Link (optional)
-        type: string
-        required: false
-
-  - name: pages
-    label: Site Pages
-    type: collection
-    path: src/data/cms/pages
-    view:
-      default:
-        sort: title
-        order: asc
-    fields:
-      - name: title
-        label: Page Title
-        type: string
-        required: true
-      - name: path
-        label: Route Path
-        type: string
-        required: true
-        description: "e.g. /about"
-      - name: description
-        label: Meta Description
-        type: text
-        required: true
-      - name: hero_title
-        label: Hero Heading
-        type: string
-        required: true
-      - name: hero_subtitle
-        label: Hero Subtitle
-        type: text
-        required: true
-      - name: hero_image
-        label: Hero Image
-        type: image
-        required: false
-
   - name: site
     label: Site Settings
     type: file
@@ -172,6 +107,133 @@ content:
             label: Location
             type: string
 
+  - name: blog
+    label: Blog Posts
+    type: collection
+    path: src/data/cms/blog
+    view:
+      default:
+        sort: title
+        order: asc
+    fields:
+      - name: id
+        label: ID
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: string
+        required: true
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: excerpt
+        label: Excerpt
+        type: text
+        required: true
+      - name: image
+        label: Image
+        type: image
+        required: false
+      - name: href
+        label: Link (optional)
+        type: string
+        required: false
+
+  - name: pages
+    label: Site Pages
+    type: collection
+    path: src/data/cms/pages
+    view:
+      default:
+        sort: title
+        order: asc
+    fields:
+      - name: title
+        label: Page Title
+        type: string
+        required: true
+      - name: path
+        label: Route Path
+        type: string
+        required: true
+        description: "e.g. /about"
+      - name: description
+        label: Meta Description
+        type: text
+        required: true
+      - name: hero_title
+        label: Hero Heading
+        type: string
+        required: true
+      - name: hero_subtitle
+        label: Hero Subtitle
+        type: text
+        required: true
+      - name: hero_image
+        label: Hero Image
+        type: image
+      - name: hero_cta_label
+        label: Hero CTA Label
+        type: string
+      - name: hero_cta_href
+        label: Hero CTA Link
+        type: string
+      - name: sections
+        label: Content Sections
+        type: object
+        list: true
+        fields:
+          - name: type
+            label: Section Type
+            type: select
+            options:
+              values: [text, features, stats, steps, cta, image-text]
+          - name: heading
+            label: Section Heading
+            type: string
+          - name: subheading
+            label: Section Subheading
+            type: text
+          - name: body
+            label: Body Text
+            type: text
+          - name: image
+            label: Section Image
+            type: image
+          - name: items
+            label: List Items
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Item Title
+                type: string
+              - name: text
+                label: Item Text
+                type: text
+              - name: image
+                label: Item Image
+                type: image
+      - name: cta_title
+        label: CTA Heading
+        type: string
+      - name: cta_text
+        label: CTA Text
+        type: text
+      - name: cta_button_label
+        label: CTA Button Label
+        type: string
+      - name: cta_button_href
+        label: CTA Button Link
+        type: string
+
+  - name: industries
+    label: Industry Pages
+    type: file
+    path: src/data/cms/industries.json
+
   - name: team
     label: Team Members
     type: collection
@@ -197,6 +259,9 @@ content:
         label: Initials
         type: string
         required: true
+      - name: image
+        label: Photo
+        type: image
 
   - name: jobs
     label: Job Openings
@@ -215,61 +280,3 @@ content:
         label: Location
         type: string
         required: true
-
-  - name: industries
-    label: Industry Pages
-    type: collection
-    path: src/data/cms/industries
-    view:
-      default:
-        sort: title
-        order: asc
-    fields:
-      - name: key
-        label: Key (URL slug)
-        type: string
-        required: true
-      - name: path
-        label: Route Path
-        type: string
-        required: true
-      - name: title
-        label: Page Title
-        type: string
-        required: true
-      - name: desc
-        label: Meta Description
-        type: text
-        required: true
-      - name: hero_h1
-        label: Hero H1
-        type: string
-        required: true
-      - name: hero_p
-        label: Hero Paragraph
-        type: text
-        required: true
-      - name: verticals_h2
-        label: Verticals H2
-        type: string
-      - name: verticals_sub
-        label: Verticals Subtitle
-        type: text
-      - name: how_h2
-        label: How It Works H2
-        type: string
-      - name: how_sub
-        label: How It Works Subtitle
-        type: text
-      - name: why_h2
-        label: Why H2
-        type: string
-      - name: affiliates_h2
-        label: Affiliates H2
-        type: string
-      - name: cta_h2
-        label: CTA H2
-        type: string
-      - name: cta_p
-        label: CTA Paragraph
-        type: text
