@@ -1,86 +1,275 @@
+media:
+  - name: uploads
+    label: Images
+    input: public/uploads
+    output: /uploads
+
 content:
   - name: blog
     label: Blog Posts
     type: collection
     path: src/data/cms/blog
+    fields:
+      - name: id
+        label: ID
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: string
+        required: true
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: excerpt
+        label: Excerpt
+        type: text
+        required: true
+      - name: image
+        label: Image
+        type: image
+        required: false
+      - name: href
+        label: Link (optional)
+        type: string
+        required: false
 
-  - name: industries
-    label: Industries
-    type: file
-    path: src/data/cms/industries.json
+  - name: pages
+    label: Site Pages
+    type: collection
+    path: src/data/cms/pages
+    view:
+      default:
+        sort: title
+        order: asc
+    fields:
+      - name: title
+        label: Page Title
+        type: string
+        required: true
+      - name: path
+        label: Route Path
+        type: string
+        required: true
+        description: "e.g. /about"
+      - name: description
+        label: Meta Description
+        type: text
+        required: true
+      - name: hero_title
+        label: Hero Heading
+        type: string
+        required: true
+      - name: hero_subtitle
+        label: Hero Subtitle
+        type: text
+        required: true
+      - name: hero_image
+        label: Hero Image
+        type: image
+        required: false
 
-  - name: site-settings
+  - name: site
     label: Site Settings
     type: file
     path: src/data/cms/site.json
     fields:
       - name: name
+        label: Brand Name
         type: string
+        default: "Three Sixty Nine"
       - name: domain
+        label: Domain
         type: string
+        default: "threesixtynine.co.uk"
       - name: url
+        label: Site URL
         type: string
+        default: "https://threesixtynine.co.uk"
       - name: address
+        label: Address
         type: string
       - name: phone
+        label: Phone
         type: string
       - name: phoneHref
+        label: Phone Tel Link
         type: string
-      - name: emails
-        type: object
-        fields:
-          - name: info
-            type: string
-          - name: sales
-            type: string
-          - name: affiliates
-            type: string
-          - name: support
-            type: string
-          - name: accounting
-            type: string
-          - name: billing
-            type: string
-          - name: am
-            type: string
-          - name: careers
-            type: string
-      - name: socials
-        type: object
-        fields:
-          - name: facebook
-            type: string
-          - name: instagram
-            type: string
-          - name: twitter
-            type: string
+      - name: emails_info
+        label: Info Email
+        type: string
+      - name: emails_sales
+        label: Sales Email
+        type: string
+      - name: emails_affiliates
+        label: Affiliates Email
+        type: string
+      - name: emails_support
+        label: Support Email
+        type: string
+      - name: emails_accounting
+        label: Accounting Email
+        type: string
+      - name: emails_billing
+        label: Billing Email
+        type: string
+      - name: emails_am
+        label: Account Manager Email
+        type: string
+      - name: emails_careers
+        label: Careers Email
+        type: string
+      - name: socials_facebook
+        label: Facebook URL
+        type: string
+      - name: socials_instagram
+        label: Instagram URL
+        type: string
+      - name: socials_twitter
+        label: Twitter URL
+        type: string
       - name: badges
+        label: Badges
         type: object
         list: true
         fields:
           - name: title
+            label: Title
             type: string
           - name: source
+            label: Source
             type: string
           - name: stars
+            label: Stars
             type: boolean
       - name: team
+        label: Team Members
         type: object
         list: true
         fields:
           - name: name
+            label: Name
             type: string
           - name: role
+            label: Role
             type: string
           - name: text
+            label: Bio
             type: text
           - name: initials
+            label: Initials
             type: string
       - name: jobs
+        label: Job Openings
         type: object
         list: true
         fields:
           - name: title
+            label: Title
             type: string
           - name: location
+            label: Location
             type: string
+
+  - name: team
+    label: Team Members
+    type: collection
+    path: src/data/cms/team
+    view:
+      default:
+        sort: name
+        order: asc
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: role
+        label: Role
+        type: string
+        required: true
+      - name: text
+        label: Bio
+        type: text
+        required: true
+      - name: initials
+        label: Initials
+        type: string
+        required: true
+
+  - name: jobs
+    label: Job Openings
+    type: collection
+    path: src/data/cms/jobs
+    view:
+      default:
+        sort: title
+        order: asc
+    fields:
+      - name: title
+        label: Position Title
+        type: string
+        required: true
+      - name: location
+        label: Location
+        type: string
+        required: true
+
+  - name: industries
+    label: Industry Pages
+    type: collection
+    path: src/data/cms/industries
+    view:
+      default:
+        sort: title
+        order: asc
+    fields:
+      - name: key
+        label: Key (URL slug)
+        type: string
+        required: true
+      - name: path
+        label: Route Path
+        type: string
+        required: true
+      - name: title
+        label: Page Title
+        type: string
+        required: true
+      - name: desc
+        label: Meta Description
+        type: text
+        required: true
+      - name: hero_h1
+        label: Hero H1
+        type: string
+        required: true
+      - name: hero_p
+        label: Hero Paragraph
+        type: text
+        required: true
+      - name: verticals_h2
+        label: Verticals H2
+        type: string
+      - name: verticals_sub
+        label: Verticals Subtitle
+        type: text
+      - name: how_h2
+        label: How It Works H2
+        type: string
+      - name: how_sub
+        label: How It Works Subtitle
+        type: text
+      - name: why_h2
+        label: Why H2
+        type: string
+      - name: affiliates_h2
+        label: Affiliates H2
+        type: string
+      - name: cta_h2
+        label: CTA H2
+        type: string
+      - name: cta_p
+        label: CTA Paragraph
+        type: text
