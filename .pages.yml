@@ -1,0 +1,86 @@
+content:
+  - name: blog
+    label: Blog Posts
+    type: collection
+    path: src/data/cms/blog
+
+  - name: industries
+    label: Industries
+    type: file
+    path: src/data/cms/industries.json
+
+  - name: site-settings
+    label: Site Settings
+    type: file
+    path: src/data/cms/site.json
+    fields:
+      - name: name
+        type: string
+      - name: domain
+        type: string
+      - name: url
+        type: string
+      - name: address
+        type: string
+      - name: phone
+        type: string
+      - name: phoneHref
+        type: string
+      - name: emails
+        type: object
+        fields:
+          - name: info
+            type: string
+          - name: sales
+            type: string
+          - name: affiliates
+            type: string
+          - name: support
+            type: string
+          - name: accounting
+            type: string
+          - name: billing
+            type: string
+          - name: am
+            type: string
+          - name: careers
+            type: string
+      - name: socials
+        type: object
+        fields:
+          - name: facebook
+            type: string
+          - name: instagram
+            type: string
+          - name: twitter
+            type: string
+      - name: badges
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+          - name: source
+            type: string
+          - name: stars
+            type: boolean
+      - name: team
+        type: object
+        list: true
+        fields:
+          - name: name
+            type: string
+          - name: role
+            type: string
+          - name: text
+            type: text
+          - name: initials
+            type: string
+      - name: jobs
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+          - name: location
+            type: string
